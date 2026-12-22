@@ -1,0 +1,4 @@
+type: custom:heatpump-panel
+language: auto
+# Encje przypisz w edytorze wizualnym karty.
+entities: {}

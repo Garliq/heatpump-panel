@@ -1,0 +1,12 @@
+{
+  "folders": [
+    { "name": "HeatPump Panel", "path": "." }
+  ],
+  "settings": {
+    "files.encoding": "utf8",
+    "files.insertFinalNewline": true,
+    "search.exclude": {
+      "**/heatpump-panel.js": true
+    }
+  }
+}

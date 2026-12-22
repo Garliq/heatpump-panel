@@ -1,0 +1,17 @@
+# Wklej jako pojedynczą automatyzację w edytorze YAML Home Assistanta.
+# Zastąp panel_update_entity faktyczną encją HACS dla HeatPump Panel.
+alias: HeatPump Panel - aktualizacja przez HACS
+description: Instaluje o 03:30 aktualizację HeatPump Panel wykrytą przez HACS.
+variables:
+  panel_update_entity: update.heatpump_panel_update
+triggers:
+  - trigger: time
+    at: "03:30:00"
+conditions:
+  - condition: template
+    value_template: "{{ is_state(panel_update_entity, 'on') }}"
+actions:
+  - action: update.install
+    target:
+      entity_id: "{{ panel_update_entity }}"
+mode: single

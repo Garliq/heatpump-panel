@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeatPump Panel — podgląd formatek</title>
+<style>
+  :root{color-scheme:dark;--primary-color:#16a5c4;--text-primary-color:#fff;--primary-text-color:#edf4fa;--secondary-text-color:#a9bacb;--primary-background-color:#10161f;--secondary-background-color:#23313f;--card-background-color:#19232f;--divider-color:#354555}
+  *{box-sizing:border-box}body{margin:0;background:#10161f;color:var(--primary-text-color);font:15px/1.5 system-ui,sans-serif}
+  .shell{max-width:1180px;padding:38px 24px 60px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.13em;color:#72d4e6;font-weight:700}
+  header{display:flex;justify-content:space-between;align-items:start;gap:24px;margin-bottom:25px}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-.03em;margin:8px 0}p{margin:0;color:var(--secondary-text-color)}
+  .badge{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;border:1px solid #3c6170;border-radius:20px;padding:7px 12px;color:#99dfec;font-size:12px}.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:#48c5ab}
+  .toolbar{display:flex;flex-wrap:wrap;gap:18px;padding:17px 20px;margin-bottom:22px;border:1px solid var(--divider-color);border-radius:14px;background:#151e29}
+  label{display:grid;gap:5px;font-size:12px;color:var(--secondary-text-color)}select{font:500 14px system-ui;color:var(--primary-text-color);border:1px solid #456071;border-radius:8px;padding:9px 35px 9px 11px;background:#21303e;min-width:145px}
+  select:focus-visible{outline:2px solid #72d4e6;outline-offset:3px}#stage{margin:auto;transition:max-width .2s;max-width:100%}#stage.phone{max-width:390px}heatpump-panel{display:block}
+  footer{margin-top:20px;font-size:13px;color:var(--secondary-text-color)}#preview-error{background:#622e33;padding:15px;border-radius:10px;margin-bottom:16px;color:#fff}
+  @media(max-width:600px){.shell{padding:22px 12px 35px}header{display:block}.badge{margin-top:14px}.toolbar{gap:12px;padding:12px}select{min-width:0;width:100%}label{flex:1;min-width:130px}}
+</style>
+<div class="shell">
+  <header>
+    <div><div class="eyebrow">HEATPUMP PANEL</div><h1>Podgląd formatek</h1><p>Przejrzyj zakładki, wykresy i animację pompy.</p></div>
+    <span class="badge">Dane demonstracyjne</span>
+  </header>
+  <div class="toolbar" aria-label="Opcje podglądu">
+    <label>Scenariusz<select id="scenario"><option value="heat">Grzanie CO</option><option value="dhw">Grzanie CWU</option><option value="cool">Chłodzenie</option><option value="defrost">Odszranianie</option><option value="idle">Postój</option><option value="alarm">Alarm</option></select></label>
+    <label>Język formatek<select id="language"><option value="pl">Polski</option><option value="en">English</option><option value="de">Deutsch</option></select></label>
+    <label>Szerokość panelu<select id="width"><option value="desktop">Komputer</option><option value="phone">Telefon · 390 px</option></select></label>
+  </div>
+  <div id="preview-error" role="alert" hidden></div>
+  <main id="stage" aria-label="Podgląd HeatPump Panel"></main>
+  <footer>Wszystkie odczyty i historie są przykładowe. Kliknij odczyt, aby zobaczyć jego historię.</footer>
+</div>
+<script src="../heatpump-panel.js"></script>
+<script src="demo.js"></script>
+</html>

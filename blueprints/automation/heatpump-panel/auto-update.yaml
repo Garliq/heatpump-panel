@@ -1,0 +1,37 @@
+blueprint:
+  name: HeatPump Panel - automatyczne aktualizacje HACS
+  description: >-
+    Codziennie o wybranej godzinie instaluje aktualizację wykrytą przez HACS.
+    Wybierz wyłącznie encję aktualizacji HeatPump Panel.
+    Po aktualizacji odśwież otwarte panele w przeglądarce.
+  domain: automation
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    panel_update_entity:
+      name: Encja aktualizacji HeatPump Panel
+      description: Encja update utworzona przez HACS dla HeatPump Panel.
+      selector:
+        entity:
+          filter:
+            - domain: update
+              integration: hacs
+          multiple: false
+    install_time:
+      name: Godzina aktualizacji
+      default: "03:30:00"
+      selector:
+        time: {}
+variables:
+  panel_update_entity: !input panel_update_entity
+triggers:
+  - trigger: time
+    at: !input install_time
+conditions:
+  - condition: template
+    value_template: "{{ is_state(panel_update_entity, 'on') }}"
+actions:
+  - action: update.install
+    target:
+      entity_id: !input panel_update_entity
+mode: single

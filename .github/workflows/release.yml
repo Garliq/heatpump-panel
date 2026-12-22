@@ -1,0 +1,47 @@
+name: Test and release
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node build.cjs --check
+      - run: node --check heatpump-panel.js
+      - run: node --test test/unit.cjs test/distribution.cjs
+      - name: Test the card in Chrome
+        if: runner.os == 'Linux'
+        env:
+          HPP_TEST_CHROME: google-chrome
+        run: node test/chrome.cjs
+  release:
+    needs: test
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify the release version and bundle
+        run: node build.cjs --check --tag "$GITHUB_REF_NAME"
+      - name: Publish stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" heatpump-panel.js \
+            --verify-tag --title "HeatPump Panel $GITHUB_REF_NAME" --generate-notes
