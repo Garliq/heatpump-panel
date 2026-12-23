@@ -1,5 +1,7 @@
 # HeatPump Panel
 
+![HeatPump Panel — podgląd pompy](docs/preview.png)
+
 Karta Lovelace tylko do odczytu. Ma sześć zakładek: podgląd pompy (oryginalny animowany przekrój), CWU (bieżące odczyty i historia), harmonogram CWU, strefy CO (podgląd stanów), energia i koszty, diagnostyka. PL, EN i DE można ustawić w edytorze karty albo przejąć z Home Assistant. Nazwy i surowe stany dowolnie podpiętych encji mogą pozostać w języku ich integracji.
 
 ## Lokalny podgląd formatek
