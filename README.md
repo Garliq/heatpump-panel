@@ -4,20 +4,11 @@
 
 Karta Lovelace tylko do odczytu. Ma sześć zakładek: podgląd pompy (oryginalny animowany przekrój), CWU (bieżące odczyty i historia), harmonogram CWU, strefy CO (podgląd stanów), energia i koszty, diagnostyka. PL, EN i DE można ustawić w edytorze karty albo przejąć z Home Assistant. Nazwy i surowe stany dowolnie podpiętych encji mogą pozostać w języku ich integracji.
 
-## Lokalny podgląd formatek
-
-Uruchom `node preview.cjs` i otwórz <http://127.0.0.1:4173/>. W VS Code możesz użyć
-zadania **HeatPump Panel: podgląd formatek**. Przejrzysz wszystkie sześć zakładek
-na przykładowych danych, przełączysz scenariusze pracy, język i szerokość telefonu.
-Podgląd korzysta z właściwej karty i nie łączy się z serwerem Home Assistant.
-Po zmianach w `src/` wykonaj build i odśwież stronę. Serwer zatrzymasz przez Ctrl+C.
-
 ## Instalacja przez HACS
 
-**Stan: przygotowanie lokalne wersji 0.1.0.** Zdalne repozytorium GitHub i pierwsze
-wydanie nie zostały jeszcze opublikowane. Najpierw wykonaj
-[instrukcję publikowania](docs/RELEASING.md). Poniższe kroki są dla użytkownika
-opublikowanego repozytorium `heatpump-panel`.
+Repozytorium: [Garliq/heatpump-panel](https://github.com/Garliq/heatpump-panel).
+Instalacja i wersjonowane aktualizacje HACS korzystają z opublikowanego GitHub Release
+z plikiem `heatpump-panel.js`. Proces wydawania opisuje [instrukcja publikowania](docs/RELEASING.md).
 
 1. W HACS otwórz menu **⋮ → Repozytoria niestandardowe / Custom repositories**.
 2. Wklej adres opublikowanego repozytorium GitHub. Wybierz typ **Dashboard** i dodaj je.
@@ -127,23 +118,26 @@ Repository vom Typ **Dashboard** hinzufügen. Für automatische Updates mit dem
 beigefügten Blueprint eine Automation erstellen und die HACS-Update-Entität dieses
 Panels auswählen. Geöffnete Dashboards anschließend neu laden.
 
-## Build i test
+## Kod źródłowy i budowanie
 
-Otwórz [HeatPump Panel.code-workspace](HeatPump%20Panel.code-workspace) w VS Code. Otworzy się tylko katalog projektu. Zmieniaj kod w `src/`; główny plik `heatpump-panel.js` jest generowany i nie trzeba go edytować ręcznie.
-
-Wciśnij **Ctrl+Shift+B** (**HeatPump Panel: zbuduj kartę**) albo uruchom `node build.cjs` w terminalu projektu. Wymagany jest Node.js 22 lub nowszy dostępny w terminalu VS Code (`node --version`); CI używa Node.js 24. Nie trzeba uruchamiać `npm install`. Jeśli VS Code nie widzi polecenia `node`, zainstaluj Node.js LTS i uruchom edytor ponownie. Budowanie nie uruchamia testów i niczego nie wysyła do HA ani GitHuba.
+Kod rozwijaj w `src/`. Plik `heatpump-panel.js` jest generowany; do repozytorium
+trafia razem ze źródłami i pełną licencją GPLv3. Wymagany jest Node.js 22 lub nowszy.
+Budowanie nie wymaga `npm install`:
 
 ```powershell
 node build.cjs
-node build.cjs --check
-node --test test/unit.cjs test/distribution.cjs
-node test/chrome.cjs
 ```
 
-`--check` wykrywa nieaktualną paczkę bez jej nadpisywania. Testy obejmują obliczenia,
-rejestrację karty, zgodność wersji i przygotowanie dystrybucji. Test przeglądarkowy
-sprawdza widoki na danych testowych; ścieżkę do Chrome można ustawić przez
-`HPP_TEST_CHROME`. W VS Code są też osobne zadania kontroli paczki i testów.
+Kontrola zgodności paczki ze źródłami, bez jej nadpisywania:
+
+```powershell
+node build.cjs --check
+```
+
+Repozytorium zawiera kod panelu, budowanie, konfigurację HACS, dokumentację i publiczne
+przykłady instalacji. Lokalny podgląd z danymi demonstracyjnymi, testy, plik workspace
+VS Code, eksporty encji i notatki pozostają poza repozytorium. GitHub Actions sprawdza
+paczkę i zgodność z HACS oraz publikuje wydania; nie uruchamia testów lokalnych.
 
 ## Licencja i wsparcie rozwoju
 
