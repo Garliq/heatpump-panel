@@ -1,147 +1,83 @@
 # HeatPump Panel
 
-![HeatPump Panel — podgląd pompy](docs/preview.png)
+Samodzielna karta Lovelace **Podgląd pompy**, tylko do odczytu. Zawiera animowany schemat pompy, odczyty, zwijane informacje, legendę i powiększenie schematu. Kartę umieszcza się w wybranym widoku Home Assistant. Zakładki na górnym pasku należą do HA; karta nie ma wewnętrznych zakładek.
 
-Karta Lovelace tylko do odczytu. Ma sześć zakładek: podgląd pompy (oryginalny animowany przekrój), CWU (bieżące odczyty i historia), harmonogram CWU, strefy CO (podgląd stanów), energia i koszty, diagnostyka. PL, EN i DE można ustawić w edytorze karty albo przejąć z Home Assistant. Nazwy i surowe stany dowolnie podpiętych encji mogą pozostać w języku ich integracji.
+Od wersji **0.2.0** karta udostępnia wyłącznie Podgląd pompy z automatycznym przypisywaniem encji. HACS pobiera wydania opublikowane na GitHubie. Wersja 0.1.0 miała dodatkowe widoki; kolejne elementy będą rozwijane osobno.
+
+Zrzut archiwalny z wersji 0.1.0, pokazujący schemat pompy. Widoczny na nim pasek wewnętrznych zakładek nie występuje w wersji 0.2.0:
+
+![HeatPump Panel — podgląd pompy, wersja 0.1.0](docs/preview.png)
 
 ## Instalacja przez HACS
 
-Repozytorium: [Garliq/heatpump-panel](https://github.com/Garliq/heatpump-panel).
-Instalacja i wersjonowane aktualizacje HACS korzystają z opublikowanego GitHub Release
-z plikiem `heatpump-panel.js`. Proces wydawania opisuje [instrukcja publikowania](docs/RELEASING.md).
+Repozytorium: [Garliq/heatpump-panel](https://github.com/Garliq/heatpump-panel). Wersjonowane aktualizacje korzystają z GitHub Release z załącznikiem `heatpump-panel.js`.
 
-1. W HACS otwórz menu **⋮ → Repozytoria niestandardowe / Custom repositories**.
-2. Wklej adres opublikowanego repozytorium GitHub. Wybierz typ **Dashboard** i dodaj je.
-3. Wyszukaj **HeatPump Panel**, pobierz najnowsze wydanie i odśwież przeglądarkę.
-4. W **Ustawienia → Panele → Zasoby** sprawdź moduł
-   `/hacsfiles/heatpump-panel/heatpump-panel.js`. W trybie zarządzania zasobami przez UI
-   HACS dodaje go i aktualizuje parametr `hacstag`; zachowaj adres utworzony przez HACS.
-5. Dodaj kartę **HeatPump Panel** i przypisz encje w edytorze wizualnym. Minimalny YAML:
+1. W HACS otwórz **⋮ → Repozytoria niestandardowe / Custom repositories**.
+2. Dodaj adres repozytorium z typem **Dashboard**.
+3. Pobierz opublikowane wydanie HeatPump Panel i odśwież przeglądarkę.
+4. W **Ustawienia → Panele → Zasoby** sprawdź moduł `/hacsfiles/heatpump-panel/heatpump-panel.js`. Gdy HACS zarządza zasobami przez UI, zachowaj utworzony przez niego adres z parametrem `hacstag`.
+5. W wybranym widoku HA dodaj kartę **HeatPump Panel**. Nie trzeba tworzyć zakładek wewnątrz karty ani wpisywać YAML.
 
-   ```yaml
-   type: custom:heatpump-panel
-   language: auto
-   entities: {}
-   ```
-
-Przy zasobach zarządzanych w YAML dodaj samodzielnie:
-
-```yaml
-lovelace:
-  resources:
-    - url: /hacsfiles/heatpump-panel/heatpump-panel.js?v=0.1.0
-      type: module
-```
-
-Po aktualizacji w trybie YAML zmień sufiks `v` na numer zainstalowanego wydania.
-Przy przechodzeniu z instalacji ręcznej usuń wpis zasobu `/local/heatpump-panel.js`,
-aby przeglądarka ładowała jedną kopię karty.
+Przy zasobach zarządzanych w YAML dodaj moduł samodzielnie i aktualizuj parametr wersji w jego URL po instalacji nowego wydania. Przy przechodzeniu z instalacji ręcznej usuń stary wpis `/local/heatpump-panel.js`, aby ładować jedną kopię.
 
 Szczegóły: [repozytoria niestandardowe HACS](https://www.hacs.xyz/docs/faq/custom_repositories/).
 
-## Automatyczne aktualizacje
+## Automatyczne przypisywanie encji
 
-HACS wykrywa nowe wydania i udostępnia encję `update` dla zainstalowanego repozytorium.
-Sam plik karty nie włącza automatyzacji na serwerze HA. Wybierz jeden sposób:
+Automatyka jest domyślnie włączona. Działa po załadowaniu karty w HA, korzystając z istniejących stanów oraz rejestru encji. Nie tworzy encji i nie zmienia konfiguracji urządzenia.
 
-- **Blueprint z wyborem encji:** skopiuj
-  [blueprint automatycznych aktualizacji](blueprints/automation/heatpump-panel/auto-update.yaml)
-  do `/config/blueprints/automation/heatpump-panel/auto-update.yaml`.
-  Po publikacji można również zaimportować go z adresu pliku na GitHubie.
-  W **Ustawienia → Automatyzacje i sceny → Blueprinty** utwórz automatyzację,
-  wybierz encję aktualizacji **HeatPump Panel** z HACS i godzinę (domyślnie 03:30).
-- **Zwykły YAML:** wklej [przykład automatyzacji](examples/auto-update.yaml)
-  do edytora YAML nowej automatyzacji. Zastąp `panel_update_entity` rzeczywistym
-  identyfikatorem encji aktualizacji tego panelu. Przykładowa nazwa
-  `update.heatpump_panel_update` nie jest gwarantowana.
+- Profil York ESPHome rozpoznaje nazwy źródłowe i końcówki identyfikatorów znane z konfiguracji pompy i licznika. Pełne identyfikatory instalacji użytkownika nie są wpisane do paczki.
+- Przy jednej rozpoznanej pompie karta przypisuje jednoznaczne odczyty. Przy kilku wybierz **Urządzenie pompy** w edytorze.
+- Sprawdzane są domena i jednostki zgodne z diagramem. Nie jest podstawiana energia kWh za moc kW ani temperatura zbiornika za temperaturę zasilania.
+- Ręczne przypisania mają pierwszeństwo, także celowo puste pole. Przycisk **Przywróć automatyczne przypisania (usuwa ręczne)** przywraca automatykę dla odczytów pompy.
+- **Rozpoznaj encje ponownie** odświeża metadane. Niejednoznaczne i nierozpoznane odczyty pozostają do wyboru ręcznego. Brak uprawnień do rejestru może ograniczyć automatyczne wykrywanie.
+- Temperatura ssania **Th** wymaga potwierdzonego przypisania ręcznego: nie zakładamy, że odczyt „temperatura powrotu powietrza” ma to samo znaczenie.
 
-Automatyzacja sprawdza stan `on` wskazanej encji i wywołuje `update.install`
-wyłącznie dla niej. Stan `off`, `unknown` lub `unavailable` nie uruchamia instalacji.
-Wykrywanie nowych wersji odbywa się w cyklu sprawdzania repozytoriów przez HACS.
-Godzina jest zgodna ze strefą czasową Home Assistanta. Aktualizację pobiera serwer;
-już otwarte panele wymagają odświeżenia przeglądarki. W trybie YAML zasobów trzeba też
-zmienić parametr wersji opisany wyżej. Nie uruchamiaj obu wariantów automatyzacji naraz.
+Szczegóły: [przypisywanie encji pompy](docs/PUMP-ENTITIES.md).
 
-Jeżeli potrzebujesz wrócić do wcześniejszego wydania, pobierz je z okna ponownego
-pobierania w HACS i czasowo wyłącz automatyzację aktualizacji.
+Język PL, EN lub DE wybierz w edytorze albo pozostaw język HA. Opcje grzałki i logo są dostępne w edytorze. Podstawowe i dodatkowe informacje pozostają domyślnie zwinięte. Włączona legenda jest dostępna również po powiększeniu schematu.
 
-Podstawa: [encje aktualizacji HACS](https://www.hacs.xyz/docs/use/entities/update/)
-i [akcje aktualizacji Home Assistant](https://www.home-assistant.io/integrations/update/).
+Kliknięcie odczytu pokazuje historię w karcie, bez natywnego okna z elementami sterowania. Animacja korzysta z rzeczywistych odczytów, natomiast trasa czynnika wynika z trybu i flagi odszraniania; nie jest pomiarem położenia zaworu.
 
-## Test w Home Assistant bez HACS
+Minimalna konfiguracja, jeżeli używasz YAML:
 
-1. Skopiuj **`heatpump-panel.js`** do `/config/www/`.
-2. W **Ustawienia → Panele → Zasoby** dodaj moduł JavaScript `/local/heatpump-panel.js`. Jeśli karta się nie pojawi, odśwież przeglądarkę. Po podmianie pliku zmień sufiks URL, np. na `/local/heatpump-panel.js?v=2`.
-3. W edycji panelu dodaj kartę **HeatPump Panel**. W jej edytorze wybierz encje, język i opcje wyświetlania. Nie trzeba edytować identyfikatorów w JavaScripcie. Niepodpięte odczyty pozostaną puste.
-
-Folder zawiera manifest `hacs.json` i jeden samodzielny moduł zgodny z
-[układem repozytorium karty HACS](https://www.hacs.xyz/docs/publish/plugin/).
-Instalacja ręczna służy testom i wymaga ręcznego podmieniania pliku.
-
-## Dane i konfiguracja
-
-- **Pompa:** wybierz rzeczywisty tryb pracy oraz osobny stan odszraniania, aby rozpoznać kierunek obiegu. Animacja korzysta z odczytów, natomiast trasa czynnika wynika z trybu, nie z fizycznego pomiaru położenia zaworu. Czujniki diagramu powinny podawać °C, kPa, Hz, obr./min i m³/h, zgodnie z podpisami. Pobór elektryczny może być w W lub kW. Kliknięcie odczytu pokazuje historię w karcie, bez natywnego okna z elementami sterowania.
-- **Okres:** CWU i energia mają własny wybór dat i godzin. Żeby użyć dotychczasowego [natywnego selektora HA](https://www.home-assistant.io/dashboards/energy/#energy-date-picker), dodaj go do widoku i wpisz w obu kartach ten sam klucz, np. `energy_pc`. Dopóki kolekcja HA nie jest dostępna, działa selektor wbudowany. Tabela i wykres energii zawsze korzystają z jednego zakresu. Dane nie wychodzą poza bieżącą chwilę.
-- **Harmonogram CWU:** wybierz encję z atrybutem `rows` albo stanem JSON tablicy przedziałów. Alternatywnie włącz odczyt z istniejącej integracji `sterowanie_pc`. Tylko przy tej opcji karta używa `sterowanie_pc/cwu/get`. Wybierz czujnik dnia roboczego (on = roboczy, off = wolny), aby podświetlać bieżący przedział. Karta nie uruchamia automatyki ani nie zapisuje harmonogramu.
-- **Bilans:** wybierz narastające encje zużycia (kWh), kosztu po uwzględnieniu PV, energii z PV (kWh) i oszczędności w tej samej walucie. Karta czyta przyrosty z Recorder i łączy godzinowe statystyki z 5-minutowymi bez nakładania. Jeśli dla dawnego niestandardowego zakresu nie ma już statystyk 5-minutowych, częściowe godziny na jego brzegach są pomijane. `—` oznacza brak statystyk lub wyceny. Koszt bez PV to koszt z PV + oszczędność; karta nie wylicza samodzielnie udziału PV ani baterii.
-- **Strefy CO:** tylko podgląd odczytów strefy, numeru krzywej, celu i typu odbiornika. Edytor krzywych, własne profile Auto oraz sterowanie celowo nie są przeniesione jako funkcje wykonawcze.
-
-Przykład atrybutu `rows` dla harmonogramu (ostatni przedział danego profilu przechodzi przez północ):
-
-```json
-[
-  {"day":"work","start":"00:00","mode":"off"},
-  {"day":"work","start":"04:00","mode":"maintain","target":50},
-  {"day":"work","start":"06:00","mode":"minimum","minimum":30,"target":45},
-  {"day":"free","start":"00:00","mode":"maintain","target":50}
-]
+```yaml
+type: custom:heatpump-panel
+language: auto
+auto_entities: true
+entities: {}
 ```
 
-W pakiecie nie ma ESPHome, harmonogramu wykonawczego ani konfiguracji serwera HA. Rozliczenia i dane urządzenia nadal dostarczają istniejące integracje użytkownika.
+## Automatyczne aktualizacje HACS
 
-## English
+HACS wykrywa nowe wydania i udostępnia encję `update` panelu. Automatyzację użytkownik włącza osobno. Z [blueprintu](blueprints/automation/heatpump-panel/auto-update.yaml) utwórz automatyzację i wybierz encję aktualizacji HeatPump Panel oraz godzinę. Alternatywnie użyj [przykładu YAML](examples/auto-update.yaml); nie uruchamiaj obu wariantów naraz.
 
-Copy the JS module to `/config/www/`, add `/local/heatpump-panel.js` as a JavaScript module and add **HeatPump Panel** to a dashboard. Assign all available entities in the visual editor. The pump, DHW history, schedule, CO zone readouts, energy balance and diagnostics are read-only. Link an optional native Energy date picker with a matching `energy_…` collection key. Schedule rows can come from an entity or the optional legacy integration; energy totals come from existing Recorder statistics.
-
-Once published, add the GitHub repository as a HACS custom repository of type
-**Dashboard**. Install the latest release and use the HACS-managed resource
-`/hacsfiles/heatpump-panel/heatpump-panel.js`. For automatic updates, create an
-automation from the included blueprint, selecting this panel's HACS update entity.
-Refresh open dashboards after installation. GPL-3.0-only; voluntary support is optional.
-
-## Deutsch
-
-Das JS-Modul nach `/config/www/` kopieren, `/local/heatpump-panel.js` als JavaScript-Modul registrieren und **HeatPump Panel** zum Dashboard hinzufügen. Entitäten im Karteneditor zuordnen. Wärmepumpe, Warmwasserverlauf, Zeitplan, Zonen, Energiebilanz und Diagnose dienen nur zur Anzeige. Die native Energie-Zeitraumauswahl lässt sich über denselben `energy_…`-Sammlungsschlüssel verknüpfen. Zeitplan und Energiedaten stammen aus vorhandenen Entitäten bzw. Recorder-Statistiken.
-
-Nach der Veröffentlichung das GitHub-Repository in HACS als benutzerdefiniertes
-Repository vom Typ **Dashboard** hinzufügen. Für automatische Updates mit dem
-beigefügten Blueprint eine Automation erstellen und die HACS-Update-Entität dieses
-Panels auswählen. Geöffnete Dashboards anschließend neu laden.
+Aktualizację pobiera serwer HA. Otwarte panele wymagają odświeżenia przeglądarki. Przy zasobach zarządzanych w YAML trzeba także zmienić parametr wersji URL. Proces wydań opisuje [instrukcja publikowania](docs/RELEASING.md).
 
 ## Kod źródłowy i budowanie
 
-Kod rozwijaj w `src/`. Plik `heatpump-panel.js` jest generowany; do repozytorium
-trafia razem ze źródłami i pełną licencją GPLv3. Wymagany jest Node.js 22 lub nowszy.
-Budowanie nie wymaga `npm install`:
+Wymagany jest Node.js 22 lub nowszy; nie potrzeba `npm install`. Edytuj źródła w `src/`, a następnie zbuduj samodzielny moduł:
 
 ```powershell
 node build.cjs
 ```
 
-Kontrola zgodności paczki ze źródłami, bez jej nadpisywania:
+Kontrola zgodności paczki ze źródłami bez nadpisywania:
 
 ```powershell
 node build.cjs --check
 ```
 
-Repozytorium zawiera kod panelu, budowanie, konfigurację HACS, dokumentację i publiczne
-przykłady instalacji. Lokalny podgląd z danymi demonstracyjnymi, testy, plik workspace
-VS Code, eksporty encji i notatki pozostają poza repozytorium. GitHub Actions sprawdza
-paczkę i zgodność z HACS oraz publikuje wydania; nie uruchamia testów lokalnych.
+Repozytorium zawiera kod, budowanie, paczkę HACS, dokumentację i publiczne przykłady. Podgląd, testy, plik workspace, eksporty encji i dane pomocnicze pozostają poza repozytorium. GitHub Actions kontroluje paczkę i składnię; nie uruchamia testów lokalnych.
+
+## English
+
+HeatPump Panel is a read-only heat pump overview card. Add it to a native HA dashboard view; the card has no internal tabs. The York ESPHome profile detects unambiguous entities from registry metadata, names and units. Select the device when several match. Manual assignments take precedence. Suction temperature Th requires a verified manual assignment. Install a published GitHub release through HACS as a custom Dashboard repository. Version 0.2.0 introduces the standalone pump overview and automatic entity mapping.
+
+## Deutsch
+
+HeatPump Panel zeigt eine Wärmepumpenübersicht ohne Steuerung. Die Karte gehört in eine native HA-Ansicht und enthält keine eigenen Registerkarten. Das York-ESPHome-Profil erkennt eindeutige Entitäten anhand der Registrierungsdaten, Namen und Einheiten. Bei mehreren Geräten wählen Sie die Wärmepumpe im Editor. Manuelle Zuordnungen haben Vorrang. Die Sauggastemperatur Th muss bestätigt und manuell zugeordnet werden. Version 0.2.0 führt die eigenständige Pumpenübersicht und automatische Entitätszuordnung ein.
 
 ## Licencja i wsparcie rozwoju
 
-Projekt jest udostępniony na **GPL-3.0-only**. Pełny tekst znajduje się w [LICENSE](LICENSE)
-i w wygenerowanej paczce JavaScript. Dobrowolne wpłaty mogą wspierać rozwój; kanał
-wpłat nie jest jeszcze skonfigurowany. Instrukcja dodania przycisku wsparcia znajduje
-się w [dokumencie publikowania](docs/RELEASING.md#wsparcie-finansowe).
+Projekt jest udostępniony na **GPL-3.0-only**. Pełny tekst znajduje się w [LICENSE](LICENSE) i w paczce JavaScript. Dobrowolne wpłaty mogą wspierać rozwój; kanał wpłat nie jest jeszcze skonfigurowany. Instrukcja przycisku wsparcia: [publikowanie](docs/RELEASING.md#wsparcie-finansowe).

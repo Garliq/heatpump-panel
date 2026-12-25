@@ -1,4 +1,5 @@
 type: custom:heatpump-panel
 language: auto
+auto_entities: true
 # Encje przypisz w edytorze wizualnym karty.
 entities: {}

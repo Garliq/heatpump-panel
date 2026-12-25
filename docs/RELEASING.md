@@ -19,10 +19,10 @@ pozostaje publiczną częścią dokumentacji.
 
    ```powershell
    node build.cjs
-   node build.cjs --check --tag v0.1.0
+   node build.cjs --check --tag v0.2.0
    ```
 
-   Dla kolejnego wydania zastąp `v0.1.0` właściwym numerem. Lokalny podgląd i ręczne
+   Dla kolejnego wydania zastąp `v0.2.0` właściwym numerem. Lokalny podgląd i ręczne
    testy są dostępne w osobnym warsztacie; GitHub Actions ich nie uruchamia.
 4. Zapisz zatwierdzone zmiany w Git, uwzględniając wygenerowany `heatpump-panel.js`,
    i wyślij je na `main` po uzgodnieniu publikacji.
@@ -31,8 +31,8 @@ pozostaje publiczną częścią dokumentacji.
 6. Po uzgodnieniu wydania utwórz i wyślij pasujący tag:
 
    ```powershell
-   git tag v0.1.0
-   git push origin v0.1.0
+   git tag -a v0.2.0 -m "HeatPump Panel 0.2.0"
+   git push origin v0.2.0
    ```
 
 7. Workflow sprawdzi paczkę i utworzy GitHub Release z załącznikiem

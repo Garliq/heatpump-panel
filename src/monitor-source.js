@@ -63,30 +63,57 @@ function parseSchedule(state){
 }
 
 class HeatPumpPanel extends HTMLElement {
-  static getStubConfig(){return {language:"auto",entities:{}};}
+  constructor(){super();this.pumpResolver=hppCreatePumpResolver();this.pumpRegistry=[];}
+  static getStubConfig(){return {language:"auto",auto_entities:true,entities:{}};}
   static getConfigElement(){return create("heatpump-panel-editor");}
   setConfig(config){
     this.config=config;
+    this.pumpResolver.invalidate();this.pumpMapSignature=null;
     this.stopRange();
     this.scheduleRequest=null;this.scheduleData=null;
     if(!this.shadowRoot)this.attachShadow({mode:"open"});
-    this.page??=0;
+    this.page=0;
     this.render();
+    this.loadPumpRegistry();
   }
   set hass(v){
     const previous=this._hass;
     this._hass=v;
     if(!this.config)return;
-    if(previous?.connection!==v?.connection){this.stopRange();this.bindRange();}
-    if(this.widget instanceof EnergyView)this.widget.hass=v;
-    if(this.widget instanceof PumpView||this.widget instanceof DhwView)this.widget.hass=v;
-    if(previous?.language!==v?.language||(![0,1,4].includes(this.page)&&pages[this.page].some(([key])=>{
-      const id=this.config.entities?.[key];return previous?.states?.[id]!==v?.states?.[id];
-    })))this.render();
-    else if(!previous&&this.page===4){this.loadPeriod();this.listenStatistics();}
+    if(previous?.language!==v?.language)this.render();
+    else this.updatePumpView();
+    this.loadPumpRegistry(previous?.entities!==v?.entities&&!!previous);
   }
-  connectedCallback(){this.bindRange();this.refresh=setInterval(()=>{this.bindRange();if(this.page===2){this.fetchSchedule(true);this.renderSchedule();}if(this.page===1||this.page===4)this.loadPeriod(false);},60000);}
-  disconnectedCallback(){clearInterval(this.refresh);this.stopStatistics();this.stopRange();}
+  connectedCallback(){this.loadPumpRegistry();}
+  disconnectedCallback(){this.registryTicket=null;this.registryConnection=null;this.stopStatistics();this.stopRange();}
+  loadPumpRegistry(refresh=false){
+    if(!this._hass?.callWS||this.config?.auto_entities===false)return;
+    const connection=this._hass.connection??this._hass;
+    if(!refresh&&this.registryConnection===connection)return;
+    this.registryConnection=connection;
+    const ticket=this.registryTicket={};
+    hppLoadPumpRegistry(this._hass,refresh).then(rows=>{
+      if(this.registryTicket!==ticket)return;
+      this.pumpRegistry=rows;this.pumpResolver.invalidate();this.updatePumpView();
+    });
+  }
+  updatePumpView(){
+    if(!(this.widget instanceof PumpView))return;
+    const match=this.pumpResolver.resolve(this._hass,this.config,this.pumpRegistry), entities=match.entities;
+    const signature=JSON.stringify(Object.values(pumpKeys).map(key=>entities[key]??null));
+    if(signature!==this.pumpMapSignature){
+      this.widget.setConfig({t:this.t,locale:language(this.config,this._hass),pokaz_grzalke:this.config.show_heater,
+        pokaz_numery:this.widget.shadowRoot?.querySelector("#pc-part-toggle")?.checked??false,
+        marka:this.config.show_logo===false?"none":"york",
+        encje:Object.fromEntries(Object.entries(pumpKeys).map(([key,field])=>[key,entities[field]]))});
+      this.pumpMapSignature=signature;
+    }
+    this.widget.hass=this._hass??{states:{}};
+    if(this.pumpHint){
+      this.pumpHint.hidden=Object.values(pumpKeys).some(key=>!!entities[key]);
+      this.pumpHint.textContent=this.t(match.ambiguousDevice?"Wybierz urządzenie pompy w edytorze karty":"Wybierz encje w edytorze karty");
+    }
+  }
   stopRange(){clearTimeout(this.rangeRetry);this.rangeRetry=null;this.rangeStop?.();this.rangeStop=null;this.rangeCollection=null;this.sharedRange=null;}
   bindRange(){
     const key=this.config?.collection_key;
@@ -200,18 +227,7 @@ class HeatPumpPanel extends HTMLElement {
       :host{display:block;min-width:0;container:heatpump-panel / inline-size}
       ha-card{padding:16px} h2{margin:0 0 12px;font-size:20px}
       ha-card.pump-overview{--ha-card-background:#0d1b25;--primary-text-color:#edf4fa;--secondary-text-color:#b9c9d6;background:#0d1b25;color:#edf4fa;box-shadow:none}
-      nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid #425d6b}
       button{color:inherit;font:inherit;cursor:pointer;background:var(--secondary-background-color);border:1px solid var(--divider-color);border-radius:8px;padding:8px 10px}
-      nav button{position:relative;display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 6px;border:0;border-radius:0;background:transparent;color:var(--secondary-text-color);font:400 15px/1.3 system-ui;overflow-wrap:anywhere}
-      nav button+button:before{content:"";position:absolute;left:0;top:50%;height:14px;width:1px;transform:translateY(-50%);background:#425d6b}
-      nav button[aria-pressed=true]{background:transparent;color:var(--primary-text-color);font-weight:600}
-      nav button[aria-pressed=true]:after{content:"";position:absolute;bottom:0;left:3px;right:3px;height:3px;border-radius:3px;background:#16c4d6}
-      nav button:hover{color:var(--primary-text-color)}
-      nav button:focus-visible{outline:2px solid #77deea;outline-offset:-2px}
-      @container heatpump-panel (max-width:760px){
-        nav{grid-template-columns:repeat(3,minmax(0,1fr))}
-        nav button:nth-child(4):before{display:none}
-      }
       .row{display:flex;justify-content:space-between;align-items:center;text-align:start;width:100%;margin-bottom:5px;gap:12px}
       .value{text-align:end;font-variant-numeric:tabular-nums}
       .missing{color:var(--secondary-text-color)} 
@@ -223,14 +239,9 @@ class HeatPumpPanel extends HTMLElement {
       .active{border-inline-start:3px solid var(--primary-color);padding-inline-start:8px}.schedule-row{padding-block:7px;border-bottom:1px solid var(--divider-color)}
       .energy-table{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:end;padding:6px;border-bottom:1px solid var(--divider-color)}th:first-child{text-align:start}
     `);
-    const card=create("ha-card"), nav=create("nav");
+    const card=create("ha-card");
     if(this.page===0)card.classList.add("pump-overview");
-    for(let i=0;i<pages.length;i++){
-      const b=create("button",t[i]);b.type="button";b.setAttribute("aria-pressed",String(i===this.page));
-      b.onclick=()=>{this.stopRange();this.page=i;this.render();this.shadowRoot.querySelectorAll("nav button")[i].focus();};
-      nav.append(b);
-    }
-    card.append(create("h2","HeatPump Panel"),nav);
+    card.append(create("h2","HeatPump Panel"));
     this.widget=null;this.stopStatistics();
     const dedicated=[0,1,4].includes(this.page);
     this.content=create("section");card.append(this.content);
@@ -239,9 +250,9 @@ class HeatPumpPanel extends HTMLElement {
       const inspect=id=>this.details(id),locale=lang,tt=this.t, entities=this.config.entities??{};
       if(this.page===0){
         const el=this.widget=create("hpp-pump-view");
-        el.inspect=inspect;el.setConfig({t:tt,locale,pokaz_grzalke:this.config.show_heater,marka:this.config.show_logo===false?"none":"york",encje:Object.fromEntries(Object.entries(pumpKeys).map(([k,v])=>[k,entities[v]]))});
-        this.content.append(el);el.hass=this._hass??{states:{}};
-        if(!pages[0].some(([key])=>entities[key]))this.content.prepend(create("p",t[8]));
+        el.inspect=inspect;this.pumpMapSignature=null;
+        this.pumpHint=create("p",t[8]);
+        this.content.append(this.pumpHint,el);this.updatePumpView();
         return;
       }
       const controls=this.periodControls(this.page,()=>this.loadPeriod());
@@ -315,8 +326,27 @@ class HeatPumpPanel extends HTMLElement {
 }
 
 class HeatPumpPanelEditor extends HTMLElement {
+  constructor(){super();this.pumpResolver=hppCreatePumpResolver();this.pumpRegistry=[];}
   setConfig(config){this.config=config;this.update();}
-  set hass(hass){const before=this._hass?.language;this._hass=hass;if(!this.form||before!==hass.language)this.update();else this.form.hass=hass;}
+  set hass(hass){
+    const before=this._hass;this._hass=hass;
+    if(!this.form||before?.language!==hass.language||before?.entities!==hass.entities)this.update();
+    else this.form.hass=hass;
+    this.loadPumpRegistry(before?.entities!==hass.entities&&!!before);
+  }
+  disconnectedCallback(){this.registryTicket=null;this.registryConnection=null;}
+  connectedCallback(){this.loadPumpRegistry();}
+  loadPumpRegistry(refresh=false){
+    if(!this._hass?.callWS||this.config?.auto_entities===false)return;
+    const connection=this._hass.connection??this._hass;
+    if(!refresh&&this.registryConnection===connection)return;
+    this.registryConnection=connection;
+    const ticket=this.registryTicket={};
+    hppLoadPumpRegistry(this._hass,refresh).then(rows=>{
+      if(this.registryTicket!==ticket)return;
+      this.pumpRegistry=rows;this.pumpResolver.invalidate();this.update();
+    });
+  }
   update(){
     if(!this.config||!this._hass)return;
     const lang=language(this.config,this._hass), t=copy[lang], idx=1+languages.indexOf(lang);
@@ -324,32 +354,54 @@ class HeatPumpPanelEditor extends HTMLElement {
       this.form=create("ha-form");
       this.form.addEventListener("value-changed",e=>{
         const data=e.detail.value;
-        this.config={...this.config,...data,entities:data.entities??{}};
+        const entities={...this.config.entities}, before=this.shownEntities??{};
+        for(const [key] of pages[0])if((data.entities?.[key]??"")!==(before[key]??""))entities[key]=data.entities?.[key]??"";
+        this.config={...this.config,...data,entities};
+        this.pumpResolver.invalidate();
         this.update();
+        this.loadPumpRegistry();
         this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:this.config},bubbles:true,composed:true}));
       });
-      this.append(this.form);
+      this.status=create("p");this.refreshButton=create("button");this.refreshButton.type="button";
+      this.refreshButton.onclick=()=>{this.pumpResolver.invalidate();this.loadPumpRegistry(true);this.update();};
+      this.automaticButton=create("button");this.automaticButton.type="button";
+      this.automaticButton.onclick=()=>{
+        const entities={...this.config.entities};
+        for(const key of Object.values(pumpKeys))delete entities[key];
+        this.config={...this.config,auto_entities:true,entities};
+        this.pumpResolver.invalidate();this.update();this.loadPumpRegistry(true);
+        this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:this.config},bubbles:true,composed:true}));
+      };
+      this.append(this.status,this.form,this.refreshButton,this.automaticButton);
     }
+    const match=this.pumpResolver.resolve(this._hass,this.config,this.pumpRegistry), tr=translator(lang);
+    const automatic=Object.keys(match.automatic).length;
+    this.status.textContent=match.ambiguousDevice?tr("Znaleziono kilka pomp. Wybierz urządzenie."):
+      tr("Automatycznie przypisane odczyty")+": "+automatic+". "+tr("Ręczne przypisania mają pierwszeństwo.");
+    if(match.ambiguousFields.length)this.status.textContent+=" "+tr("Niejednoznaczne odczyty pozostawiono do wyboru ręcznego.");
+    this.refreshButton.textContent=tr("Rozpoznaj encje ponownie");
+    this.refreshButton.disabled=this.config.auto_entities===false;
+    this.automaticButton.textContent=tr("Przywróć automatyczne przypisania (usuwa ręczne)");
     this.form.hass=this._hass;
-    this.form.data={...this.config,language:this.config.language??"auto",entities:this.config.entities??{}};
+    this.shownEntities={...match.entities};
+    this.form.data={...this.config,language:this.config.language??"auto",auto_entities:this.config.auto_entities!==false,entities:match.entities};
     this.form.schema=[
       {name:"language",selector:{select:{options:[{value:"auto",label:t[7]},{value:"pl",label:"Polski"},{value:"en",label:"English"},{value:"de",label:"Deutsch"}]}}},
-      {name:"show_heater",selector:{boolean:{}}},{name:"show_logo",default:true,selector:{boolean:{}}},{name:"currency",selector:{text:{}}},{name:"legacy_schedule",selector:{boolean:{}}},{name:"collection_key",selector:{text:{}}},
-      {name:"entities",type:"expandable",title:t[8],schema:pages.map((fields,i)=>({
+      {name:"show_heater",selector:{boolean:{}}},{name:"show_logo",default:true,selector:{boolean:{}}},
+      {name:"auto_entities",selector:{boolean:{}}},{name:"device_id",selector:{device:{}}},
+      {name:"entities",type:"expandable",title:t[8],schema:pages.slice(0,1).map((fields,i)=>({
         name:"",type:"expandable",title:t[i],flatten:true,schema:fields.filter(field=>uniqueFields[field[0]]===field).map(([name])=>({name,selector:{entity:i===4?{domain:"sensor"}:{}}})),
       }))},
     ];
-    const tr=translator(lang);
     const labels=Object.fromEntries(pages.flat().map(field=>[field[0],field[idx]??tr(field[1])]));
-    this.form.computeLabel=({name})=>name==="language"?t[6]:labels[name]??tr(({show_heater:"Pokaż grzałkę",show_logo:"Pokaż logo",currency:"Waluta",legacy_schedule:"Czytaj harmonogram z integracji sterowanie_pc",collection_key:"Klucz natywnego selektora okresu HA (opcjonalny)"})[name]??name);
+    this.form.computeLabel=({name})=>name==="language"?t[6]:labels[name]??tr(({show_heater:"Pokaż grzałkę",show_logo:"Pokaż logo",auto_entities:"Automatycznie przypisuj encje",device_id:"Urządzenie pompy (opcjonalne)"})[name]??name);
   }
 }
 if(!customElements.get("hpp-pump-view"))customElements.define("hpp-pump-view",PumpView);
-if(!customElements.get("hpp-dhw-view"))customElements.define("hpp-dhw-view",DhwView);
 
 if(!customElements.get("heatpump-panel-editor"))customElements.define("heatpump-panel-editor",HeatPumpPanelEditor);
 if(!customElements.get("heatpump-panel")){
   customElements.define("heatpump-panel",HeatPumpPanel);
   window.customCards??=[];
-  window.customCards.push({type:"heatpump-panel",name:"HeatPump Panel",version:HPP_VERSION,description:"Read-only heat pump monitoring · PL / EN / DE"});
+  window.customCards.push({type:"heatpump-panel",name:"HeatPump Panel",version:HPP_VERSION,description:"Pump overview · PL / EN / DE"});
 }
