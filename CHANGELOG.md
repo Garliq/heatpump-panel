@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1
+
+- Kliknięcie odczytu otwiera natywną historię encji Home Assistant. Usunięto własne okno historii karty.
+- Domyślne identyfikatory są wpisywane przy tworzeniu karty i zapisywane w konfiguracji Lovelace. Podczas wyświetlania nie działa automatyczne dobieranie encji.
+- Edytor pozwala jednorazowo uzupełnić puste pola domyślnymi encjami i zapisać je przyciskiem HA „Zapisz”. Zachowuje istniejące przypisania i ręczne poprawki.
+- Dotychczasowa karta z wersji 0.2.0 wymaga jednorazowego zapisania domyślnych przypisań w edytorze. Aktualizacje HACS nie zastępują zapisanych identyfikatorów.
+- Wygląd Podglądu pompy, schemat, legenda i powiększenie bez zmian.
+
 ## 0.2.0
 
 - Samodzielny Podgląd pompy bez wewnętrznych zakładek; nawigację zapewniają widoki Home Assistant.

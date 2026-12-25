@@ -1,5 +1,7 @@
 type: custom:heatpump-panel
 language: auto
-auto_entities: true
-# Encje przypisz w edytorze wizualnym karty.
+auto_entities: false
+# Otwórz edytor wizualny, kliknij „Wpisz domyślne encje do pustych pól”,
+# sprawdź przypisania i kliknij „Zapisz”. ID zostaną zapisane w entities.
+# Pusta mapa poniżej sama nie uruchamia dobierania encji.
 entities: {}

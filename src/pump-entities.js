@@ -103,17 +103,3 @@ function hppDetectPumpEntities(hass, config={}, registry=[]){
   for(const [field,id] of Object.entries(automatic))if(counts.get(id)>1){delete automatic[field];ambiguousFields.push(field);}
   return {entities:{...automatic,...explicit},automatic,device:group.device,ambiguousDevice:false,ambiguousFields};
 }
-function hppCreatePumpResolver(){
-  let cached=null;
-  return {
-    invalidate(){cached=null;},
-    resolve(hass,config,registry){
-      const key=JSON.stringify([config.auto_entities!==false,config.device_id??null,config.entities??{}]);
-      const count=Object.keys(hass?.states??{}).length, now=Date.now();
-      if(cached&&cached.key===key&&cached.count===count&&cached.registry===registry&&
-          cached.entities===hass?.entities&&now-cached.at<15000)return cached.value;
-      const value=hppDetectPumpEntities(hass,config,registry);
-      cached={key,count,registry,entities:hass?.entities,at:now,value};return value;
-    },
-  };
-}
