@@ -78,7 +78,34 @@ class HeatPumpPanel extends HTMLElement {
   }
 }
 
+class HeatPumpParameters extends HeatPumpPanel {
+  static getStubConfig(hass){
+    const config=super.getStubConfig(hass);
+    return {...config,entities:Object.fromEntries(hppParameterFields.map(({key})=>[key,config.entities[key]]))};
+  }
+  static getConfigElement(){return create("heatpump-parameters-editor");}
+  getCardSize(){return 4;}
+  render(){
+    const style=create("style",`
+      :host{display:block;min-width:0}
+      ha-card{padding:16px;--ha-card-background:#0d1b25;--primary-text-color:#edf4fa;--secondary-text-color:#b9c9d6;background:#0d1b25;color:#edf4fa;box-shadow:none}
+      h2{margin:0 0 8px;font:600 18px/1.3 system-ui}
+    `);
+    const card=create("ha-card");card.append(create("h2",this.t("Parametry pompy")));
+    const entities=this.config.entities??{};
+    if(!hppParameterFields.some(({key})=>!!entities[key]))card.append(create("p",this.t("Otwórz edytor i zapisz domyślne encje.")));
+    const el=this.widget=create("hpp-pump-parameters-view");
+    el.inspect=id=>this.details(id);
+    el.setConfig({t:this.t,locale:language(this.config,this._hass),entities});
+    card.append(el);this.shadowRoot.replaceChildren(style,card);el.hass=this._hass??{states:{}};
+  }
+}
+
 class HeatPumpPanelEditor extends HTMLElement {
+  get fields(){return pumpFields;}
+  get displayOptions(){return [
+    {name:"show_heater",selector:{boolean:{}}},{name:"show_logo",default:true,selector:{boolean:{}}},
+  ];}
   setConfig(config){this.config={...config,entities:{...config.entities}};this.update();}
   set hass(hass){
     const before=this._hass;this._hass=hass;
@@ -120,7 +147,9 @@ class HeatPumpPanelEditor extends HTMLElement {
       this.status=create("p");this.form=create("ha-form");
       this.form.addEventListener("value-changed",event=>{
         const data=event.detail.value;
-        this.config={...this.config,...data,auto_entities:false,entities:hppFixedPumpEntities(data.entities??{})};
+        const editable=new Set(this.fields.map(([key])=>key));
+        const hidden=Object.fromEntries(Object.entries(this.config.entities??{}).filter(([key])=>!editable.has(key)));
+        this.config={...this.config,...data,auto_entities:false,entities:hppFixedPumpEntities({...hidden,...data.entities})};
         this.message=null;this.update();this.publish();
       });
       this.defaultsButton=create("button");this.defaultsButton.type="button";
@@ -134,18 +163,29 @@ class HeatPumpPanelEditor extends HTMLElement {
     this.form.data={...this.config,language:this.config.language??"auto",entities:this.config.entities??{}};
     this.form.schema=[
       {name:"language",selector:{select:{options:[{value:"auto",label:tr("Język Home Assistant")},{value:"pl",label:"Polski"},{value:"en",label:"English"},{value:"de",label:"Deutsch"}]}}},
-      {name:"show_heater",selector:{boolean:{}}},{name:"show_logo",default:true,selector:{boolean:{}}},
+      ...this.displayOptions,
       {name:"device_id",selector:{device:{}}},
-      {name:"entities",type:"expandable",title:tr("Przypisane encje"),schema:pumpFields.map(([name])=>({name,selector:{entity:{}}}))},
+      {name:"entities",type:"expandable",title:tr("Przypisane encje"),schema:this.fields.map(([name])=>({name,selector:{entity:{}}}))},
     ];
-    const labels=Object.fromEntries(pumpFields.map(field=>[field[0],field[idx]??tr(field[1])]));
+    const labels=Object.fromEntries(this.fields.map(field=>[field[0],field[idx]??tr(field[1])]));
     this.form.computeLabel=({name})=>labels[name]??tr(({language:"Język",show_heater:"Pokaż grzałkę",show_logo:"Pokaż logo",device_id:"Urządzenie do uzupełnienia domyślnych encji (opcjonalne)"})[name]??name);
   }
 }
+class HeatPumpParametersEditor extends HeatPumpPanelEditor {
+  get fields(){return hppParameterFields.map(({key})=>pumpFields.find(field=>field[0]===key));}
+  get displayOptions(){return [];}
+}
 if(!customElements.get("hpp-pump-view"))customElements.define("hpp-pump-view",PumpView);
+if(!customElements.get("hpp-pump-parameters-view"))customElements.define("hpp-pump-parameters-view",PumpParametersView);
 if(!customElements.get("heatpump-panel-editor"))customElements.define("heatpump-panel-editor",HeatPumpPanelEditor);
+if(!customElements.get("heatpump-parameters-editor"))customElements.define("heatpump-parameters-editor",HeatPumpParametersEditor);
 if(!customElements.get("heatpump-panel")){
   customElements.define("heatpump-panel",HeatPumpPanel);
   window.customCards??=[];
   window.customCards.push({type:"heatpump-panel",name:"HeatPump Panel",version:HPP_VERSION,description:"Pump overview · PL / EN / DE"});
+}
+if(!customElements.get("heatpump-parameters")){
+  customElements.define("heatpump-parameters",HeatPumpParameters);
+  window.customCards??=[];
+  window.customCards.push({type:"heatpump-parameters",name:"Parametry pompy",version:HPP_VERSION,description:"Parametry pompy pod schematem · PL / EN / DE"});
 }

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- Osobna karta „Parametry pompy” (`custom:heatpump-parameters`), układ przeznaczony pod schemat, bez zwijania i kafelków.
+- Jedna otwarta sekcja: obieg wody wraz z pompą obiegową i grzałką, sprężarka i ciśnienia, następnie wentylator i tryby pracy.
+- Nieaktywne i niedostępne odczyty mają szare ikony; aktywne stany kolorowe ikony i zielone kropki. Brak danych jest odróżniony od nieaktywności.
+- Bloki „Podstawowe informacje” i „Dodatkowe informacje” usunięto z Podglądu pompy. Odczyty schematu, górne wartości, legenda i powiększenie pozostają.
+- Obie karty korzystają ze stałych ID zapisanych w Lovelace i natywnej historii encji HA. Dodanie drugiej karty wymaga zapisania jej własnych przypisań; nie modyfikuje konfiguracji istniejącej karty.
+- Obie karty są w jednym module HACS. Lokalny podgląd pokazuje je jedna pod drugą.
+
 ## 0.2.1
 
 - Kliknięcie odczytu otwiera natywną historię encji Home Assistant. Usunięto własne okno historii karty.

@@ -1,9 +1,9 @@
 {
   "name": "heatpump-panel",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "license": "GPL-3.0-only",
-  "description": "Read-only heat pump overview card for Home Assistant",
+  "description": "Read-only heat pump overview and parameter cards for Home Assistant",
   "engines": {
     "node": ">=22"
   },

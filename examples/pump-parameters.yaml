@@ -1,0 +1,6 @@
+type: custom:heatpump-parameters
+language: auto
+auto_entities: false
+# Skopiuj tu zapisany blok entities z karty custom:heatpump-panel.
+# Pusta mapa sama nie uruchamia dobierania encji.
+entities: {}

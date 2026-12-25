@@ -56,6 +56,6 @@ Nie trzeba wpisywać pełnych ID do publicznego pliku JavaScript. Trafiają do `
 
 Kliknięcie odczytu emituje standardowe zdarzenie HA `hass-more-info` z ID encji i widokiem `history`. Historia, wybór okresu i dostępne dane należą do natywnego okna HA. Karta nie pobiera ani nie rysuje własnego wykresu historii. Dotyczy to również odczytów na powiększonym schemacie; powiększenie zamyka się przed otwarciem historii HA. Samodzielny podgląd demonstracyjny nie zawiera natywnego interfejsu HA.
 
-Karta nie zapisuje wykrytych ID do integracji, nie tworzy ani nie usuwa urządzeń i nie zmienia rejestru encji. Ręczne przypisania są konfiguracją karty Lovelace. Wygląd schematu, legendy, powiększenia i zwijanych informacji nie został zmieniony.
+Karty nie zapisują wykrytych ID do integracji, nie tworzą ani nie usuwają urządzeń i nie zmieniają rejestru encji. Ręczne przypisania są konfiguracją karty Lovelace. Od 0.3.0 bloki podstawowych i dodatkowych informacji są wydzielone do osobnej karty [Parametry pompy](PUMP-PARAMETERS.md), bez zwijania. Schemat, legenda i powiększenie pozostają w Podglądzie. Każda karta ma własną zapisaną mapę ID i otwiera tę samą natywną historię HA.
 
 Źródła API: [edytor kart HA](https://contributors.home-assistant.io/frontend/custom-ui/card-editor/), [rejestry w obiekcie hass](https://contributors.home-assistant.io/frontend/custom-ui/strategy/). Rzeczywista skuteczność dopasowania w konkretnej instalacji wymaga sprawdzenia przez użytkownika; nie wykonywano testów ani połączeń z jego HA.

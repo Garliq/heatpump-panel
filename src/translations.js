@@ -1,5 +1,10 @@
 const translations=Object.fromEntries(`
 Legenda|Legend|Legende
+Parametry pompy|Heat pump parameters|Wärmepumpenparameter
+Obieg wody|Water circuit|Wasserkreislauf
+Sprężarka i ciśnienia|Compressor and pressures|Verdichter und Drücke
+Wentylator i tryby|Fan and modes|Lüfter und Betriebsarten
+Wartość wyliczona z zasilania i powrotu|Value calculated from supply and return|Aus Vorlauf und Rücklauf berechneter Wert
 Powiększ schemat|Enlarge diagram|Schema vergrößern
 Powiększony schemat pompy|Enlarged heat pump diagram|Vergrößertes Wärmepumpenschema
 Przesuń schemat, aby zobaczyć szczegóły.|Scroll the diagram to see the details.|Verschieben Sie das Schema, um die Details zu sehen.
