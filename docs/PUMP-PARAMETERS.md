@@ -26,7 +26,7 @@ Aktywne stany mają kolorowe ikony i zielone kropki. Nieaktywne — szare ikony 
 
 Edytor Parametrów pokazuje wyłącznie 14 używanych pól. Pola dodatkowe zachowane po skopiowaniu konfiguracji Podglądu nie są usuwane przy edycji. Logo i pokazywanie grzałki na schemacie należą wyłącznie do Podglądu; pozycja grzałki w Parametrach jest stale widoczna.
 
-Przycisk uzupełniania domyślnych ID pozostaje opcjonalną jednorazową czynnością w edytorze, tak jak w 0.2.1; nie zastępuje wpisanych ID. Przy ręcznie przygotowanej mapie nie trzeba go używać. Nie ma automatycznego współdzielenia konfiguracji między kartami, ponieważ każda jest osobnym elementem Lovelace.
+Od 0.3.1 wszystkie encje wybiera się ręcznie. Nie ma przycisku uzupełniania, wyboru urządzenia ani dobierania przy dodawaniu karty. Zapisane ID pozostają stałe. Dawne opcje `auto_entities` i `device_id` są ignorowane i pomijane przy ponownym zapisie przez edytor.
 
 Używane klucze: `supply`, `return`, `flow`, `delta`, `pump_on`, `heater`, `compressor_on`, `frequency`, `high_pressure`, `low_pressure`, `fan`, `defrost`, `eco`, `quiet`. Znaczenie i jednostki źródeł: [mapa encji](PUMP-ENTITIES.md).
 
@@ -37,3 +37,10 @@ Kliknięcie parametru lub stanu otwiera natywną historię przypisanej encji HA 
 Jeśli `delta` jest celowo puste, różnica temperatur jest wyliczana z zasilania i powrotu. Taka wartość ma opis „Wartość wyliczona z zasilania i powrotu” i nie otwiera historii, bo nie ma własnej encji. Wpisane, ale niedostępne `delta` pozostaje brakiem danych, bez zastępowania innym źródłem.
 
 Lokalny podgląd demonstracyjny pokazuje dwie karty jedna pod drugą. Natywne okno historii jest dostępne dopiero w HA.
+
+
+## Tytuł i wysokość
+
+Ustaw `title` lub pole **Tytuł karty** w edytorze. Pusty tekst ukrywa nagłówek; brak parametru zachowuje starszą nazwę. Własny tytuł nie jest tłumaczony ani pobierany z urządzenia.
+
+Parametry i Podgląd mają wspólną domyślną wysokość 9 wierszy siatki sekcji HA. Aby wyrównać istniejące karty ustaw w obu `grid_options.rows: 9`; zachowaj swoje szerokości. Wiersze Parametrów rozciągają się na dostępną wysokość bez zmiany rozmiaru tekstu. Układ inny niż siatka sekcji musi sam zapewniać wspólną wysokość. Przy zbyt małej wysokości zawartość jest przewijana, zamiast ucinana.

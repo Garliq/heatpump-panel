@@ -1,6 +1,9 @@
 type: custom:heatpump-parameters
+title: Parametry pompy
 language: auto
-auto_entities: false
 # Skopiuj tu zapisany blok entities z karty custom:heatpump-panel.
-# Pusta mapa sama nie uruchamia dobierania encji.
+# Nie ma automatycznego wykrywania ani uzupełniania pól.
 entities: {}
+grid_options:
+  columns: 12
+  rows: 9

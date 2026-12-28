@@ -1,7 +1,8 @@
 type: custom:heatpump-panel
+title: Podgląd pompy
 language: auto
-auto_entities: false
-# Otwórz edytor wizualny, kliknij „Wpisz domyślne encje do pustych pól”,
-# sprawdź przypisania i kliknij „Zapisz”. ID zostaną zapisane w entities.
-# Pusta mapa poniżej sama nie uruchamia dobierania encji.
+# Wybierz encje ręcznie w edytorze albo wklej zapisany blok entities.
 entities: {}
+grid_options:
+  columns: 12
+  rows: 9

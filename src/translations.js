@@ -162,19 +162,11 @@ Zużycie pompy według trybu|Heat pump energy by mode|Energieverbrauch nach Betr
 Bilans wybranego okresu|Balance for selected period|Bilanz für den gewählten Zeitraum
 Koszt bez PV = koszt z PV + oszczędność. — brak statystyk lub wyceny.|Cost without PV = cost with PV + savings. — no statistics or price.|Kosten ohne PV = Kosten mit PV + Ersparnis. — keine Statistik oder Bewertung.
 Wybierz encje w edytorze karty|Choose entities in the card editor|Entitäten im Karteneditor auswählen
-Znaleziono kilka pomp. Wybierz urządzenie.|Several heat pumps found. Choose a device.|Mehrere Wärmepumpen gefunden. Wählen Sie ein Gerät.
-Otwórz edytor i zapisz domyślne encje.|Open the editor and save the default entities.|Öffnen Sie den Editor und speichern Sie die Standardentitäten.
 Język|Language|Sprache
 Język Home Assistant|Home Assistant language|Sprache von Home Assistant
 Przypisane encje|Assigned entities|Zugeordnete Entitäten
-Urządzenie do uzupełnienia domyślnych encji (opcjonalne)|Device for filling default entities (optional)|Gerät zum Ergänzen der Standardentitäten (optional)
-Encje są zapisane w konfiguracji karty. Aktualizacja HACS ich nie zmienia.|Entities are saved in the card configuration. HACS updates do not change them.|Entitäten werden in der Kartenkonfiguration gespeichert. HACS-Updates ändern sie nicht.
-Wpisz domyślne encje do pustych pól|Fill empty fields with default entities|Leere Felder mit Standardentitäten füllen
-Wczytywanie domyślnych encji…|Loading default entities…|Standardentitäten werden geladen…
-Nie znaleziono domyślnych encji. Wybierz je ręcznie.|No default entities found. Select them manually.|Keine Standardentitäten gefunden. Wählen Sie sie manuell aus.
-Domyślne encje wpisane. Kliknij Zapisz.|Default entities filled in. Click Save.|Standardentitäten eingetragen. Klicken Sie auf Speichern.
-Domyślne encje wpisane. Uzupełnij niejednoznaczne pola i kliknij Zapisz.|Default entities filled in. Complete ambiguous fields and click Save.|Standardentitäten eingetragen. Ergänzen Sie mehrdeutige Felder und klicken Sie auf Speichern.
-Połączenie HA zmieniło się. Spróbuj ponownie.|The HA connection changed. Try again.|Die HA-Verbindung hat sich geändert. Versuchen Sie es erneut.
+Tytuł karty|Card title|Kartentitel
+Wybierz encje ręcznie. Zapisane przypisania pozostają stałe.|Select entities manually. Saved assignments remain fixed.|Wählen Sie Entitäten manuell aus. Gespeicherte Zuordnungen bleiben fest.
 `.trim().split("\n").map(row=>{const [key,en,de]=row.split("|");return [key,{en,de}];}));
 const translator=lang=>value=>lang==="pl"?value:translations[value]?.[lang]??(typeof value==="string"&&value.includes(" · ")?value.split(" · ").map(s=>translations[s]?.[lang]??s).join(" · "):value);
 const translateMarkup=(html,t)=>html

@@ -28,9 +28,10 @@ class PumpParametersView extends HTMLElement {
     this.cfg=config;
     if(!this.shadowRoot)this.attachShadow({mode:"open"});
     this.shadowRoot.innerHTML=`<style>
-      :host{display:block;min-width:0;container:pump-parameters / inline-size;color:#edf4fa;font:12px/1.35 system-ui}
+      :host{display:flex;flex-direction:column;min-width:0;min-height:100%;height:100%;container:pump-parameters / inline-size;color:#edf4fa;font:12px/1.35 system-ui}
       *{box-sizing:border-box}
-      .group{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+      .group{display:grid;flex:1 0 0;min-height:min-content;grid-template-columns:repeat(4,minmax(0,1fr))}
+      .water{flex-grow:2}
       .group:not(:last-child){border-bottom:1px solid #425d6b}
       .reading{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:10px;min-width:0;min-height:54px;padding:8px 10px;border:0;border-radius:0;background:transparent;color:inherit;text-align:start;font:inherit;cursor:pointer}
       .copy{display:grid;gap:3px;min-width:0}
@@ -48,6 +49,8 @@ class PumpParametersView extends HTMLElement {
       .reading:focus-visible{outline:2px solid #91dfff;outline-offset:-2px}
       @container pump-parameters (max-width:620px){
         .group{grid-template-columns:repeat(2,minmax(0,1fr))}
+        .water{flex-grow:3}
+        .compressor,.modes{flex-grow:2}
         .water .reading:nth-child(n+5){grid-column:auto}
         .compressor .reading:nth-child(-n+2),.modes .reading:nth-child(-n+2){border-bottom:1px solid #425d6b}
         .reading{gap:8px;padding:8px 6px}

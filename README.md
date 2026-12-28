@@ -2,7 +2,7 @@
 
 HeatPump Panel zawiera dwie osobne karty Lovelace, tylko do odczytu: **Podgląd pompy** z animowanym schematem, górnymi odczytami, legendą i powiększeniem oraz **Parametry pompy** z pełną, otwartą tabelą odczytów i stanów pracy. Umieść Parametry pompy pod schematem w wybranym widoku Home Assistant. Zakładki na górnym pasku należą do HA; karty nie mają wewnętrznych zakładek.
 
-Wersja **0.3.0** wydziela Parametry pompy do osobnej karty i usuwa dwa zwijane bloki informacji z Podglądu. Zachowuje stałe encje i natywną historię HA wprowadzone w **0.2.1**. HACS pobiera wyłącznie wydania opublikowane na GitHubie. Wersja 0.1.0 miała dodatkowe widoki; kolejne elementy będą rozwijane osobno.
+Wersja **0.3.1** całkowicie usuwa dobieranie encji: wybiera się je wyłącznie ręcznie. Dodaje konfigurowalny `title` i wspólną wysokość kart w siatce sekcji HA. Wersja **0.3.0** wydzieliła Parametry pompy do osobnej karty. HACS/Marketplace pobiera wyłącznie wydania opublikowane na GitHubie.
 
 Zrzut archiwalny z wersji 0.1.0, pokazujący schemat pompy. Widoczny na nim pasek wewnętrznych zakładek nie występuje w wersji 0.2.0:
 
@@ -22,20 +22,13 @@ Przy zasobach zarządzanych w YAML dodaj moduł samodzielnie i aktualizuj parame
 
 Szczegóły: [repozytoria niestandardowe HACS](https://www.hacs.xyz/docs/faq/custom_repositories/).
 
-## Domyślne encje zapisane na stałe
+## Ręczne przypisania encji
 
-Podczas dodawania nowej karty profil York ESPHome proponuje jednoznaczne domyślne encje. Ich pełne ID są wpisywane do `entities` i zapisywane razem z kartą Lovelace. Podczas zwykłego wyświetlania karta korzysta wyłącznie z zapisanych ID. Aktualizacja HACS wymienia kod JavaScript i nie dobiera encji ponownie.
+Nowa karta ma puste pola. Wybierz istniejące encje w graficznym edytorze **Przypisane encje** albo wklej ich pełne ID w `entities`, następnie kliknij **Zapisz**. Karty korzystają wyłącznie z zapisanych ID. Nie wykrywają urządzenia, nie czytają rejestru encji, nie uzupełniają pustych pól i nie zmieniają przypisań po aktualizacji.
 
-1. Otwórz edytor graficzny karty i rozwiń **Przypisane encje**.
-2. Jeżeli pola są puste, kliknij **Wpisz domyślne encje do pustych pól**. Przy kilku pompach najpierw wybierz urządzenie do uzupełnienia domyślnych encji.
-3. Sprawdź propozycje, uzupełnij brakujące odczyty i popraw wybrane encje ręcznie.
-4. Kliknij natywny przycisk HA **Zapisz**. Od tej chwili zapisane przypisania pozostają stałe.
+Usunięto także jednorazowe dobieranie przy tworzeniu karty, wybór urządzenia i przycisk uzupełniania domyślnych encji. Profil dopasowań nie jest już częścią kodu. Dawne `auto_entities` i `device_id` nie mają działania; edytor pomija je przy ponownym zapisie. Zapisany blok `entities` pozostaje zachowany.
 
-Przycisk uzupełnia tylko puste pola i zachowuje istniejące przypisania. Ręczne wyczyszczenie pola pozostaje zapisane; samo wyświetlanie karty nie wypełnia go ponownie. Zmiana urządzenia w edytorze wpływa jedynie na kolejne użycie przycisku uzupełnienia. Jeśli zmienisz ID encji w HA, popraw je w konfiguracji karty.
-
-**Przejście z 0.2.0:** poprzednie automatyczne przypisania nie musiały być zapisane. Po aktualizacji do 0.2.1 wykonaj powyższe kroki jeden raz. Dotychczas zapisane ręczne ID zostaną zachowane. Puste pola wymagają uzupełnienia; karta nie migruje ich w tle.
-
-Pełne ID instalacji pozostają w Twojej konfiguracji HA, poza publicznym kodem projektu. Temperatura ssania **Th** wymaga potwierdzonego wyboru ręcznego. Szczegóły: [przypisywanie encji pompy](docs/PUMP-ENTITIES.md).
+Przy kilku pompach wpisz ID właściwej pompy w każdej karcie. Pola celowo puste pozostaną puste. Jeśli ID zmieni się w HA, popraw je ręcznie. Pełne ID instalacji pozostają w Twojej konfiguracji HA, poza publicznym kodem projektu. Temperatura ssania **Th** wymaga potwierdzonego wyboru ręcznego. Szczegóły: [przypisania i znaczenie odczytów](docs/PUMP-ENTITIES.md).
 
 Język PL, EN lub DE wybierz w edytorze albo pozostaw język HA. Opcje pokazywania grzałki na schemacie i logo pozostają w edytorze Podglądu. Włączona legenda jest dostępna również po powiększeniu schematu. Parametry pompy zawsze pokazują wszystkie 14 pozycji; nie mają opcji zwijania ani układu bocznego. Układ dostosowuje liczbę kolumn do dostępnej szerokości.
 
@@ -45,10 +38,13 @@ Minimalna konfiguracja, jeżeli używasz YAML:
 
 ```yaml
 type: custom:heatpump-panel
+title: Podgląd pompy
 language: auto
-# Domyślne ID uzupełnij w edytorze graficznym i zapisz kartę.
-auto_entities: false
+# Wybierz encje ręcznie lub wklej zapisany blok entities.
 entities: {}
+grid_options:
+  columns: 12
+  rows: 9
 ```
 
 ## Osobna karta Parametry pompy
@@ -58,6 +54,14 @@ Typ karty to `custom:heatpump-parameters`. Pokazuje w jednej sekcji: zasilanie, 
 Przy przejściu z 0.2.1 zachowaj konfigurację istniejącego Podglądu. Dodaj drugą kartę, skopiuj do niej zapisany blok `entities` oraz język albo przypisz te same ID w edytorze i zapisz. Możesz skopiować cały YAML starej karty do nowej i zmienić tylko `type` na `custom:heatpump-parameters`; nieużywane pola nie wpływają na wyświetlanie. Usunięcie bloków informacji z Podglądu nie usuwa żadnych zapisanych ID. Każda karta zachowuje własną konfigurację, także po aktualizacji HACS.
 
 Opis: [Parametry pompy](docs/PUMP-PARAMETERS.md). [Przykład konfiguracji](examples/pump-parameters.yaml) zawiera pustą mapę do uzupełnienia własnymi ID. Lokalny podgląd pokazuje obie karty jedna pod drugą.
+
+## Tytuły i jednakowa wysokość
+
+W obu kartach ustaw `title` lub pole **Tytuł karty** w edytorze. Własny tekst jest wyświetlany dokładnie tak, jak go wpisano. `title: ""` ukrywa nagłówek. Starsze konfiguracje bez `title` zachowują dotychczasową nazwę do czasu jej zmiany.
+
+Obie karty domyślnie zajmują **9 wierszy** w siatce sekcji HA, czyli 568 px przy standardowych wymiarach siatki. Wypełniają wysokość wybraną w układzie. Parametry rozciągają wiersze bez powiększania tekstu; zawartość przy zbyt małym rozmiarze jest przewijana zamiast ucinana.
+
+Jeśli istniejące karty mają różne ustawienia wysokości albo `rows: auto`, ustaw w obu `grid_options.rows: 9` w YAML lub jednakową wysokość w zakładce układu edytora. Zachowaj swoje szerokości `columns`. Dla układu innego niż siatka sekcji wysokość musi zapewniać kontener; samo `getCardSize()` nie ustawia wysokości pikselowej.
 
 ## Automatyczne aktualizacje HACS
 
@@ -83,15 +87,11 @@ Repozytorium zawiera kod, budowanie, paczkę HACS, dokumentację i publiczne prz
 
 ## English
 
-HeatPump Panel is a read-only heat pump overview card without internal tabs. Version 0.2.1 saves default entity IDs in the Lovelace configuration; viewing the card and updating through HACS do not remap them. In the editor, fill empty fields with defaults, review the assignments and click Save. Existing cards from 0.2.0 need this one-time step if their IDs were not saved. Suction temperature Th needs a verified manual assignment. Clicking a reading opens the native HA entity history. Install a published GitHub release through HACS as a custom Dashboard repository.
-
-Version 0.3.0 moves the basic and additional information out of the overview into a separate **Heat pump parameters** card (`custom:heatpump-parameters`) placed below the diagram. It has one open table, thematic ordering and grey inactive icons. Both cards use the same JavaScript resource and keep their own saved entity IDs. Copy the overview's entity map into the new card and save it; the existing overview configuration stays intact.
+HeatPump Panel provides separate overview and parameter cards in one JavaScript module. Entity IDs are assigned manually and saved in each card's `entities`. There is no discovery, registry lookup, automatic filling or remapping. Existing IDs remain fixed after updates. Clicking a reading opens the native HA history. Both cards accept `title` and default to 9 rows in the HA sections grid; set the same `grid_options.rows` on existing cards to align their heights.
 
 ## Deutsch
 
-HeatPump Panel zeigt eine Wärmepumpenübersicht ohne eigene Registerkarten. Version 0.2.1 speichert die Standard-IDs in der Lovelace-Konfiguration. Die Anzeige und HACS-Updates ändern diese Zuordnungen nicht. Ergänzen Sie im Editor die leeren Felder, prüfen Sie die Zuordnung und klicken Sie auf Speichern. Bei Karten aus 0.2.0 ist dieser Schritt einmalig nötig, wenn die IDs bisher nicht gespeichert wurden. Die Sauggastemperatur Th muss bestätigt und manuell zugeordnet werden. Ein Klick auf einen Messwert öffnet den nativen HA-Verlauf.
-
-Version 0.3.0 verschiebt die Grundinformationen und zusätzlichen Informationen in die separate Karte **Wärmepumpenparameter** (`custom:heatpump-parameters`) unter dem Schema. Sie zeigt eine offene, thematisch geordnete Tabelle mit grauen Symbolen für inaktive Zustände. Beide Karten nutzen dieselbe JavaScript-Ressource und behalten ihre eigenen gespeicherten Entitäts-IDs. Kopieren Sie die Zuordnung in die neue Karte und speichern Sie sie; die bestehende Übersicht bleibt konfiguriert.
+HeatPump Panel enthält separate Übersichts- und Parameterkarten in einem JavaScript-Modul. Entitäts-IDs werden ausschließlich manuell gewählt und in `entities` gespeichert. Es gibt keine Geräteerkennung, Registerabfrage oder automatische Zuordnung. Gespeicherte IDs bleiben nach Updates erhalten. Messwerte öffnen den nativen HA-Verlauf. Beide Karten unterstützen `title` und belegen standardmäßig 9 Zeilen im HA-Abschnittsraster; gleiche `grid_options.rows` gleichen ihre Höhe an.
 
 ## Licencja i wsparcie rozwoju
 

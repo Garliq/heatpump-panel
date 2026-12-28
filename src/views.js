@@ -2,8 +2,8 @@
 const PumpView=(()=>{
 const icon=hppPumpIcon;
 const template=`<style>
-:host{display:block;min-width:0;container:pump-overview / inline-size}
-#pc-cooling{background:transparent;color:#edf4fa;padding:0;font:12px/1.35 system-ui}
+:host{display:block;min-width:0;height:100%;container:pump-overview / inline-size}
+#pc-cooling{display:flex;flex-direction:column;min-height:100%;box-sizing:border-box;background:transparent;color:#edf4fa;padding:0;font:12px/1.35 system-ui}
 #pc-cooling *{box-sizing:border-box}
 #pc-cooling figure{margin:12px auto;min-width:0;max-width:680px}
 #pc-cooling svg{display:block;width:100%;height:auto}
@@ -26,7 +26,7 @@ const template=`<style>
 #pc-cooling .pc-metrics button:hover{background:transparent}
 #pc-cooling .pc-metrics button:not(:disabled):hover strong{color:#8ce7f1}
 #pc-cooling button:focus-visible,#pc-cooling input:focus-visible{outline:2px solid #91dfff;outline-offset:3px}
-#pc-cooling .pc-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:12px}
+#pc-cooling .pc-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px}
 #pc-cooling .pc-footer-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
 #pc-cooling .pc-footer button{margin:0;min-height:36px}
 #pc-cooling .pc-number-switch{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0;border:0;background:transparent;color:#edf4fa;font-size:12px;font-weight:600;cursor:pointer}

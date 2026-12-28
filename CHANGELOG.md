@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1
+
+- Całkowicie usunięto wykrywanie i automatyczne przypisywanie encji, również przy dodawaniu karty. Usunięto profil dopasowań, odczyt rejestru, wybór urządzenia i przycisk uzupełniania. Nowe karty mają puste pola do ręcznego przypisania.
+- Obie karty mają konfigurowalny `title` oraz pole „Tytuł karty” w edytorze. Jawnie pusty tytuł ukrywa nagłówek.
+- Wspólny rozmiar domyślny w siatce sekcji HA: 9 wierszy. Karty wypełniają wysokość wybraną w układzie, a Parametry rozciągają wiersze bez powiększania tekstu.
+- Zapisane ID i historia HA zachowane. Dawne `auto_entities` i `device_id` są ignorowane i pomijane przy ponownym zapisie przez edytor.
+
 ## 0.3.0
 
 - Osobna karta „Parametry pompy” (`custom:heatpump-parameters`), układ przeznaczony pod schemat, bez zwijania i kafelków.
