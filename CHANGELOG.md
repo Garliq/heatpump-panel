@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.3
+
+- Zwiększono maksymalną szerokość schematu w głównej karcie z 680 do 710 px, zachowując proporcje SVG i naturalną wysokość karty.
+- Układ i wielkości karty Parametry pompy oraz osobnego okna powiększenia pozostają bez zmian.
+- Ręczne encje, własne tytuły i natywna historia HA zachowane. Przy aktualizacji z 0.3.2 wystarczy pobrać nową wersję i odświeżyć przeglądarkę. [Opis wydania 0.3.3](docs/releases/v0.3.3.md).
+
 ## 0.3.2
 
 - Wiersz Pobór mocy · Moc cieplna · COP przeniesiono z Podglądu na początek osobnej karty Parametry pompy. Parametry pokazują teraz 17 pozycji.

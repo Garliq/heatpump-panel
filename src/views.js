@@ -6,6 +6,7 @@ const template=`<style>
 #pc-cooling{box-sizing:border-box;background:transparent;color:#edf4fa;padding:0;font:12px/1.35 system-ui}
 #pc-cooling *{box-sizing:border-box}
 #pc-cooling figure{margin:12px auto;min-width:0;max-width:680px}
+#pc-cooling #pc-diagram-slot figure{width:100%;max-width:710px}
 #pc-cooling svg{display:block;width:100%;height:auto}
 #pc-cooling .pc-icon{width:24px;height:24px;flex:none}
 #pc-cooling .pc-context{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid #425d6b}

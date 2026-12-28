@@ -2,9 +2,11 @@
 
 HeatPump Panel zawiera dwie osobne karty Lovelace, tylko do odczytu: **Podgląd pompy** z animowanym schematem, trybem pracy, temperaturą zewnętrzną, legendą i powiększeniem oraz **Parametry pompy** z pełną, otwartą tabelą odczytów i stanów pracy. Zakładki na górnym pasku należą do HA; karty nie mają wewnętrznych zakładek.
 
-Wersja **0.3.2** przenosi wiersz Pobór mocy · Moc cieplna · COP do Parametrów pompy i przywraca naturalną wysokość kart. Rozwinięcie legendy powiększa Podgląd bez wewnętrznego paska przewijania. Ręczne ID i konfigurowalny `title` z **0.3.1** pozostają. HACS/Marketplace pobiera wyłącznie wydania opublikowane na GitHubie.
+Wersja **0.3.3** zwiększa maksymalną szerokość schematu w głównej karcie z **680 do 710 px**, zachowując proporcje grafiki. Karta Parametry pompy i osobne okno powiększenia pozostają bez zmian. Legenda nadal powiększa główną kartę bez wewnętrznego paska przewijania. Ręczne ID i konfigurowalne tytuły są zachowane. HACS/Marketplace pobiera wyłącznie wydania opublikowane na GitHubie.
 
-**Aktualizacja z 0.3.1:** ustaw `grid_options.rows: auto` zamiast stałej wysokości i sprawdź wpisy `power`, `thermal_power` oraz `cop` w Parametrach pompy. Zachowaj wszystkie zapisane ID. [Pełny opis wydania i kroki aktualizacji 0.3.2](docs/releases/v0.3.2.md).
+**Aktualizacja z 0.3.2:** zainstaluj 0.3.3 i odśwież przeglądarkę przez Ctrl+F5. Zachowaj dotychczasowe encje, tytuły i `rows: auto`. [Opis wydania 0.3.3](docs/releases/v0.3.3.md).
+
+**Przejście z 0.3.1 lub starszej wersji:** ustaw `grid_options.rows: auto` zamiast stałej wysokości i sprawdź wpisy `power`, `thermal_power` oraz `cop` w Parametrach pompy. Zachowaj wszystkie zapisane ID. [Kroki zmiany układu wprowadzone w 0.3.2](docs/releases/v0.3.2.md).
 
 Archiwalny zrzut schematu z wersji 0.1.0. Nie przedstawia obecnego podziału na dwie karty ani aktualnej kolejności odczytów opisanej poniżej:
 
@@ -95,9 +97,13 @@ Repozytorium zawiera kod, budowanie, paczkę HACS, dokumentację i publiczne prz
 
 HeatPump Panel provides separate overview and parameter cards in one JavaScript module. Entity IDs are assigned manually and saved in each card's `entities`; there is no discovery or automatic filling. Version 0.3.2 moves electrical power, heat output and COP to the parameters card. Both cards use natural height (`rows: auto`); the overview expands when its legend opens, without an internal scrollbar. Existing cards with a fixed row count must be changed to `rows: auto`. Configurable titles and native HA history remain.
 
+Version 0.3.3 increases the overview diagram's maximum width from 680 to 710 px while keeping its aspect ratio. The parameter card and enlarged dialog are unchanged. Updating from 0.3.2 requires only installing the new module and refreshing the browser; saved entity IDs remain intact.
+
 ## Deutsch
 
 HeatPump Panel enthält separate Übersichts- und Parameterkarten in einem JavaScript-Modul. Entitäts-IDs werden ausschließlich manuell gewählt und in `entities` gespeichert. Version 0.3.2 verschiebt elektrische Leistung, Wärmeleistung und COP in die Parameterkarte. Beide Karten haben eine natürliche Höhe (`rows: auto`); die Übersicht wächst beim Öffnen der Legende ohne interne Bildlaufleiste. Bestehende feste Zeilenzahlen müssen auf `rows: auto` geändert werden. Konfigurierbare Titel und der native HA-Verlauf bleiben erhalten.
+
+Version 0.3.3 erhöht die maximale Breite des Schemas in der Übersicht von 680 auf 710 px bei unverändertem Seitenverhältnis. Parameterkarte und Vergrößerungsdialog bleiben unverändert. Beim Update von 0.3.2 genügt die Installation des Moduls mit anschließendem Neuladen des Browsers; gespeicherte Entitäts-IDs bleiben erhalten.
 
 ## Licencja i wsparcie rozwoju
 
