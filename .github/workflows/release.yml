@@ -38,4 +38,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" heatpump-panel.js \
-            --verify-tag --title "HeatPump Panel $GITHUB_REF_NAME" --generate-notes
+            --verify-tag --title "HeatPump Panel $GITHUB_REF_NAME" \
+            --notes-file "docs/releases/$GITHUB_REF_NAME.md"

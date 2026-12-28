@@ -13,16 +13,16 @@ pozostaje publiczną częścią dokumentacji.
 
 ## Przygotowanie wydania
 
-1. Ustaw numer w `package.json` i uzupełnij `CHANGELOG.md`.
+1. Ustaw numer w `package.json`, uzupełnij `CHANGELOG.md` i przygotuj opis wydania w `docs/releases/vWERSJA.md`, np. `docs/releases/v0.3.2.md`. Opisz końcowe zmiany i wymagane kroki aktualizacji, bez prywatnych ID. Workflow używa tego pliku jako treści GitHub Release.
 2. Przejrzyj zmiany w źródłach i dokumentacji.
 3. W katalogu repozytorium zbuduj paczkę i sprawdź jej zgodność z wersją wydania:
 
    ```powershell
    node build.cjs
-   node build.cjs --check --tag v0.2.0
+   node build.cjs --check --tag v0.3.2
    ```
 
-   Dla kolejnego wydania zastąp `v0.2.0` właściwym numerem. Lokalny podgląd i ręczne
+   Dla kolejnego wydania zastąp `v0.3.2` właściwym numerem. Lokalny podgląd i ręczne
    testy są dostępne w osobnym warsztacie; GitHub Actions ich nie uruchamia.
 4. Zapisz zatwierdzone zmiany w Git, uwzględniając wygenerowany `heatpump-panel.js`,
    i wyślij je na `main` po uzgodnieniu publikacji.
@@ -31,12 +31,12 @@ pozostaje publiczną częścią dokumentacji.
 6. Po uzgodnieniu wydania utwórz i wyślij pasujący tag:
 
    ```powershell
-   git tag -a v0.2.0 -m "HeatPump Panel 0.2.0"
-   git push origin v0.2.0
+   git tag -a v0.3.2 -m "HeatPump Panel 0.3.2"
+   git push origin v0.3.2
    ```
 
-7. Workflow sprawdzi paczkę i utworzy GitHub Release z załącznikiem
-   `heatpump-panel.js`. HACS pobierze ten plik. Sam tag bez wydania nie wystarcza
+7. Workflow sprawdzi paczkę i utworzy GitHub Release z treścią pliku
+   `docs/releases/TAG.md` oraz załącznikiem `heatpump-panel.js`. Marketplace/HACS pobierze ten plik. Sam tag bez wydania nie wystarcza
    do wersjonowanych aktualizacji. Nie potrzeba archiwum ZIP ani publikacji npm.
 8. Użytkownik instaluje kartę przez HACS zgodnie z README. Automatyczne aktualizacje
    wymagają osobnego włączenia blueprintu i wybrania encji aktualizacji tego panelu.

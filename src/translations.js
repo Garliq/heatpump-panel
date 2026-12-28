@@ -1,6 +1,7 @@
 const translations=Object.fromEntries(`
 Legenda|Legend|Legende
 Parametry pompy|Heat pump parameters|Wärmepumpenparameter
+Moc i sprawność|Power and efficiency|Leistung und Effizienz
 Obieg wody|Water circuit|Wasserkreislauf
 Sprężarka i ciśnienia|Compressor and pressures|Verdichter und Drücke
 Wentylator i tryby|Fan and modes|Lüfter und Betriebsarten

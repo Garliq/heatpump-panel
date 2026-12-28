@@ -33,11 +33,10 @@ const hppManualConfig=config=>{
   return {...manual,entities:{...config.entities}};
 };
 const hppCardStyle=`
-  :host{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%}
-  ha-card{display:flex;flex-direction:column;box-sizing:border-box;min-height:0;height:100%;padding:16px;overflow:hidden;--ha-card-background:#0d1b25;--primary-text-color:#edf4fa;--secondary-text-color:#b9c9d6;background:#0d1b25;color:#edf4fa;box-shadow:none}
+  :host{display:block;min-width:0}
+  ha-card{display:block;box-sizing:border-box;height:auto;padding:16px;overflow:visible;--ha-card-background:#0d1b25;--primary-text-color:#edf4fa;--secondary-text-color:#b9c9d6;background:#0d1b25;color:#edf4fa;box-shadow:none}
   h2{flex:none;margin:0 0 12px;font:600 18px/1.3 system-ui;overflow-wrap:anywhere}
-  .card-content{flex:1;min-height:0;overflow:auto}
-  hpp-pump-view,hpp-pump-parameters-view{height:100%}
+  .card-content{display:block;overflow:visible}
   .hint{margin:0 0 12px;font:12px/1.4 system-ui}
   button{color:inherit;font:inherit;cursor:pointer;background:var(--secondary-background-color);border:1px solid var(--divider-color);border-radius:8px;padding:8px 10px}
 `;
@@ -60,8 +59,8 @@ class HeatPumpPanel extends HTMLElement {
     if(before?.language!==value?.language)this.render();
     else if(this.widget)this.widget.hass=value;
   }
-  getGridOptions(){return {columns:12,rows:9,min_rows:6};}
-  getCardSize(){return 12;}
+  getGridOptions(){return {columns:12,rows:"auto"};}
+  getCardSize(){return 6;}
   get t(){return translator(language(this.config,this._hass));}
   details(id){
     if(!id)return;
@@ -107,7 +106,7 @@ class HeatPumpParameters extends HeatPumpPanel {
 }
 
 class HeatPumpPanelEditor extends HTMLElement {
-  get fields(){return pumpFields;}
+  get fields(){return pumpFields.filter(([key])=>!["power","thermal_power","cop"].includes(key));}
   get displayOptions(){return [
     {name:"show_heater",selector:{boolean:{}}},{name:"show_logo",default:true,selector:{boolean:{}}},
   ];}
@@ -160,10 +159,10 @@ if(!customElements.get("heatpump-parameters-editor"))customElements.define("heat
 if(!customElements.get("heatpump-panel")){
   customElements.define("heatpump-panel",HeatPumpPanel);
   window.customCards??=[];
-  window.customCards.push({type:"heatpump-panel",name:"HeatPump Panel",version:HPP_VERSION,description:"Pump overview · PL / EN / DE"});
+  window.customCards.push({type:"heatpump-panel",name:"HeatPump Panel",version:HPP_VERSION,description:"Schemat pompy, legenda i historia HA · ręczne encje · PL / EN / DE"});
 }
 if(!customElements.get("heatpump-parameters")){
   customElements.define("heatpump-parameters",HeatPumpParameters);
   window.customCards??=[];
-  window.customCards.push({type:"heatpump-parameters",name:"Parametry pompy",version:HPP_VERSION,description:"Parametry pompy pod schematem · PL / EN / DE"});
+  window.customCards.push({type:"heatpump-parameters",name:"Parametry pompy",version:HPP_VERSION,description:"17 odczytów i stanów, w tym moc i COP · ręczne encje · PL / EN / DE"});
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.2
+
+- Wiersz Pobór mocy · Moc cieplna · COP przeniesiono z Podglądu na początek osobnej karty Parametry pompy. Parametry pokazują teraz 17 pozycji.
+- Przywrócono naturalną wysokość kart i domyślne `rows: auto`. Rozwinięcie legendy powiększa Podgląd bez wewnętrznego paska przewijania. Okno powiększonego schematu zachowuje własne przewijanie.
+- Usunięto wymuszone rozciąganie wierszy Parametrów. Wysokość każdej karty wynika z jej zawartości.
+- Ręczne ID, konfigurowalne tytuły i natywna historia HA zachowane. Istniejące karty z `rows: 9` wymagają zmiany na `rows: auto` w HA; moduł nie zmienia zapisanej konfiguracji dashboardu.
+- Po aktualizacji sprawdź ręczne wpisy `power`, `thermal_power` i `cop` w Parametrach; w razie braku skopiuj je z konfiguracji Podglądu. [Instrukcja aktualizacji 0.3.2](docs/releases/v0.3.2.md).
+
 ## 0.3.1
 
 - Całkowicie usunięto wykrywanie i automatyczne przypisywanie encji, również przy dodawaniu karty. Usunięto profil dopasowań, odczyt rejestru, wybór urządzenia i przycisk uzupełniania. Nowe karty mają puste pola do ręcznego przypisania.

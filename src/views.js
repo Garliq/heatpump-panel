@@ -2,8 +2,8 @@
 const PumpView=(()=>{
 const icon=hppPumpIcon;
 const template=`<style>
-:host{display:block;min-width:0;height:100%;container:pump-overview / inline-size}
-#pc-cooling{display:flex;flex-direction:column;min-height:100%;box-sizing:border-box;background:transparent;color:#edf4fa;padding:0;font:12px/1.35 system-ui}
+:host{display:block;min-width:0;container:pump-overview / inline-size}
+#pc-cooling{box-sizing:border-box;background:transparent;color:#edf4fa;padding:0;font:12px/1.35 system-ui}
 #pc-cooling *{box-sizing:border-box}
 #pc-cooling figure{margin:12px auto;min-width:0;max-width:680px}
 #pc-cooling svg{display:block;width:100%;height:auto}
@@ -14,19 +14,12 @@ const template=`<style>
 #pc-cooling .pc-context .pc-copy{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:4px;row-gap:2px}
 #pc-cooling .pc-context [data-value]{font-size:12px;line-height:1.3;font-weight:500}
 #pc-cooling .pc-context button:hover{background:transparent}
-#pc-cooling .pc-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:10px;border-bottom:1px solid #425d6b}
-#pc-cooling .pc-metrics button{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:10px;min-width:0;min-height:48px;margin:0;padding:6px 12px;text-align:start;border:0;border-radius:0;background:transparent;color:#edf4fa;font:inherit}
 #pc-cooling .pc-copy{display:grid;gap:3px;min-width:0}
 #pc-cooling .pc-label{color:#c3ceda;font-size:11px;line-height:1.3;overflow-wrap:anywhere}
-#pc-cooling .pc-metrics strong{font-size:12px;line-height:1.3;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
-#pc-cooling .pc-metrics button+button:before{content:"";position:absolute;top:10px;bottom:10px;width:1px;background:#425d6b}
-#pc-cooling .pc-metrics button+button:before{left:0}
 #pc-cooling button:disabled{opacity:1;cursor:default}
 #pc-cooling button:not(:disabled):hover{border-color:#9bbfce;background:#253846}
-#pc-cooling .pc-metrics button:hover{background:transparent}
-#pc-cooling .pc-metrics button:not(:disabled):hover strong{color:#8ce7f1}
 #pc-cooling button:focus-visible,#pc-cooling input:focus-visible{outline:2px solid #91dfff;outline-offset:3px}
-#pc-cooling .pc-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px}
+#pc-cooling .pc-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:12px}
 #pc-cooling .pc-footer-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
 #pc-cooling .pc-footer button{margin:0;min-height:36px}
 #pc-cooling .pc-number-switch{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0;border:0;background:transparent;color:#edf4fa;font-size:12px;font-weight:600;cursor:pointer}
@@ -53,16 +46,7 @@ const template=`<style>
 #pc-cooling .pc-zoom .pc-parts-menu .pc-part-key{columns:220px 2;margin:0;padding-inline-start:24px}
 #pc-cooling .pc-zoom .pc-part-key li{break-inside:avoid;padding-block:2px}
 @container pump-overview (max-width:560px){
-  #pc-cooling .pc-metrics button{grid-template-columns:20px minmax(0,1fr);gap:6px;padding:5px 7px}
-  #pc-cooling .pc-metrics .pc-icon{width:20px;height:24px}
-  #pc-cooling .pc-metrics button:first-child{padding-left:0}
-  #pc-cooling .pc-metrics button:last-child{padding-right:0}
-  #pc-cooling .pc-metrics .pc-label{font-size:10px}
   #pc-cooling .pc-parts-menu .pc-part-key{columns:1}
-}
-@container pump-overview (max-width:280px){
-  #pc-cooling .pc-metrics{grid-template-columns:1fr}
-  #pc-cooling .pc-metrics button+button:before{display:none}
 }
 </style>
 <section id="pc-cooling" data-hide-parts>
@@ -101,11 +85,7 @@ const template=`<style>
   <button id="pc-operation" type="button" aria-label="Tryb pracy"><span id="pc-operation-icon">${icon("heating","#ffca65")}</span><strong data-value>Brak danych</strong></button>
   <button type="button" data-reading="outdoor">${icon("outdoor","#77deea")}<span class="pc-copy"><span class="pc-label">Na zewnątrz</span><strong data-value>—</strong></span></button>
 </div>
-<div class="pc-metrics">
-  <button id="pc-pobor" type="button">${icon("power","#ffca65")}<span class="pc-copy"><span class="pc-label">Pobór mocy</span><strong data-value>—</strong></span></button>
-  <button id="pc-cieplo" type="button">${icon("thermal","#ffaf55")}<span class="pc-copy"><span class="pc-label">Moc cieplna</span><strong data-value>—</strong></span></button>
-  <button id="pc-cop-reading" type="button">${icon("cop","#77deea")}<span class="pc-copy"><span class="pc-label">COP</span><strong data-value>—</strong></span></button>
-</div>
+
 
 <style>#pc-cooling[data-alarm] #pc-case-front{stroke:#ff736b;stroke-width:5}</style>
 <div role="status" aria-live="polite"><div id="pc-pressure-banner" hidden style="margin-top:12px;padding:10px 12px;border:2px solid #ff9186;border-radius:8px;background:#572727;color:#fff4f1;font-weight:700"></div></div>
@@ -305,7 +285,7 @@ const heatPaths=[
   "M210 145V122Q210 100 233 100H284Q315 100 315 118v36 31"
  ];
 const ns="http://www.w3.org/2000/svg";
-const readings={flow:"#pc-flow-reading",rpm:"#pc-cool-rpm",high:"#pc-pressure-high",low:"#pc-pressure-low",suction:"#pc-suction-temp",pmv:"#pc-pmv-reading",delta:"#pc-water-delta",cop:"#pc-cop-reading",pressure16:"#pc-port-pressure"};
+const readings={flow:"#pc-flow-reading",rpm:"#pc-cool-rpm",high:"#pc-pressure-high",low:"#pc-pressure-low",suction:"#pc-suction-temp",pmv:"#pc-pmv-reading",delta:"#pc-water-delta",pressure16:"#pc-port-pressure"};
 const operationModes={
  heat:["Grzanie CO","heating","#ffca65"],
  dhw:["Grzanie CWU","dhw","#c7adef"],
@@ -339,7 +319,6 @@ class KartaPodgladuPompy extends HTMLElement{
    this.pipes=[...this.q("#pc-cool-pipes").children];this.cool=this.pipes.map(p=>p.getAttribute("d"));
    this.motion=this.pipes.map((p,i)=>{const copy=p.cloneNode();copy.classList.add("moving-flow");if(i>=4)copy.classList.add("water-flow");copy.setAttribute("stroke","#fff");p.parentNode.append(copy);return copy;});
    this.freq=this.shadowRoot.querySelector(".readout text:has(title)");
-   this.hyd=this.q("#pc-cieplo");this.power=this.q("#pc-pobor");
   }
   this.q("#pc-part-toggle").checked=config.pokaz_numery===true;
   const marki={"york":"YORK","midea":"Midea","kaisai":"KAISAI","gree":"GREE","lg":"LG","panasonic":"Panasonic"};
@@ -417,13 +396,12 @@ class KartaPodgladuPompy extends HTMLElement{
   });
   this.shadowRoot.querySelectorAll(".valve-channel").forEach(p=>p.setAttribute("stroke",color(val(p.dataset.branch==="suction"?"suction":"discharge"))));
   if(flow>0)this.root.style.setProperty("--water-period",Math.max(.45,Math.min(5,2.08/flow))+"s");
-  const u={flow:"m³/h",rpm:this.t("obr./min"),high:"kPa",low:"kPa",suction:"°C",pmv:"%",delta:"K",cop:""};
+  const u={flow:"m³/h",rpm:this.t("obr./min"),high:"kPa",low:"kPa",suction:"°C",pmv:"%",delta:"K"};
   const waterOut=val("waterOut"),waterIn=val("waterIn");
   const waterDelta=val("delta")??(waterOut==null||waterIn==null?null:waterOut-waterIn);
   for(const [key,selector] of Object.entries(readings)){
    const k=key==="pressure16"?(route==="heat"?"high":route==="cool"?"low":null):key;
    let label=k?fmt(k,u[k]):"—";
-   if(key==="cop")label=heat&&!def?label:"—";
    if(key==="delta"){
     label="ΔT "+this.fmt(waterDelta,"K");
    }
@@ -432,9 +410,6 @@ class KartaPodgladuPompy extends HTMLElement{
   this.q("#pc-pmv-needle").style.transform="translateY("+(-Math.max(0,Math.min(100,val("pmv")??0))*.18)+"px)";
   const actualHz=val("hz"), targetHz=val("hz_zadane");
   this.out(this.freq,"hz",targetHz==null?this.fmt(actualHz,"Hz"):this.fmt(actualHz,"")+" / "+this.fmt(targetHz,"Hz"));
-  this.out(this.hyd,"hydraulika",fmt("hydraulika","kW"));
-  const p=val("moc"),unit=this.state("moc")?.attributes?.unit_of_measurement;
-  this.out(this.power,"moc",this.fmt(unit==="W"&&p!=null?p/1000:unit==="kW"?p:null,"kW"));
   const mobileUnits={outdoor:"°C",waterOut:"°C",waterIn:"°C",flow:"m³/h",hz:"Hz",rpm:this.t("obr./min"),delta:"K",high:"kPa",low:"kPa"};
   for(const node of this.shadowRoot.querySelectorAll("[data-reading]")){
    const key=node.dataset.reading;

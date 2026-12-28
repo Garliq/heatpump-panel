@@ -5,4 +5,4 @@ language: auto
 entities: {}
 grid_options:
   columns: 12
-  rows: 9
+  rows: auto

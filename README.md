@@ -1,26 +1,28 @@
 # HeatPump Panel
 
-HeatPump Panel zawiera dwie osobne karty Lovelace, tylko do odczytu: **Podgląd pompy** z animowanym schematem, górnymi odczytami, legendą i powiększeniem oraz **Parametry pompy** z pełną, otwartą tabelą odczytów i stanów pracy. Umieść Parametry pompy pod schematem w wybranym widoku Home Assistant. Zakładki na górnym pasku należą do HA; karty nie mają wewnętrznych zakładek.
+HeatPump Panel zawiera dwie osobne karty Lovelace, tylko do odczytu: **Podgląd pompy** z animowanym schematem, trybem pracy, temperaturą zewnętrzną, legendą i powiększeniem oraz **Parametry pompy** z pełną, otwartą tabelą odczytów i stanów pracy. Zakładki na górnym pasku należą do HA; karty nie mają wewnętrznych zakładek.
 
-Wersja **0.3.1** całkowicie usuwa dobieranie encji: wybiera się je wyłącznie ręcznie. Dodaje konfigurowalny `title` i wspólną wysokość kart w siatce sekcji HA. Wersja **0.3.0** wydzieliła Parametry pompy do osobnej karty. HACS/Marketplace pobiera wyłącznie wydania opublikowane na GitHubie.
+Wersja **0.3.2** przenosi wiersz Pobór mocy · Moc cieplna · COP do Parametrów pompy i przywraca naturalną wysokość kart. Rozwinięcie legendy powiększa Podgląd bez wewnętrznego paska przewijania. Ręczne ID i konfigurowalny `title` z **0.3.1** pozostają. HACS/Marketplace pobiera wyłącznie wydania opublikowane na GitHubie.
 
-Zrzut archiwalny z wersji 0.1.0, pokazujący schemat pompy. Widoczny na nim pasek wewnętrznych zakładek nie występuje w wersji 0.2.0:
+**Aktualizacja z 0.3.1:** ustaw `grid_options.rows: auto` zamiast stałej wysokości i sprawdź wpisy `power`, `thermal_power` oraz `cop` w Parametrach pompy. Zachowaj wszystkie zapisane ID. [Pełny opis wydania i kroki aktualizacji 0.3.2](docs/releases/v0.3.2.md).
+
+Archiwalny zrzut schematu z wersji 0.1.0. Nie przedstawia obecnego podziału na dwie karty ani aktualnej kolejności odczytów opisanej poniżej:
 
 ![HeatPump Panel — podgląd pompy, wersja 0.1.0](docs/preview.png)
 
-## Instalacja przez HACS
+## Instalacja przez Marketplace lub HACS
 
 Repozytorium: [Garliq/heatpump-panel](https://github.com/Garliq/heatpump-panel). Wersjonowane aktualizacje korzystają z GitHub Release z załącznikiem `heatpump-panel.js`.
 
-1. W HACS otwórz **⋮ → Repozytoria niestandardowe / Custom repositories**.
-2. Dodaj adres repozytorium z typem **Dashboard**.
-3. Pobierz opublikowane wydanie HeatPump Panel i odśwież przeglądarkę.
-4. W **Ustawienia → Panele → Zasoby** sprawdź moduł `/hacsfiles/heatpump-panel/heatpump-panel.js`. Gdy HACS zarządza zasobami przez UI, zachowaj utworzony przez niego adres z parametrem `hacstag`.
-5. W wybranym widoku HA dodaj kartę **HeatPump Panel** (Podgląd pompy). Pod nią dodaj osobną kartę **Parametry pompy**. Obie są dostarczane przez ten sam moduł; nie dodawaj drugiego zasobu JavaScript.
+1. W HA otwórz **Ustawienia → Marketplace → Dodaj z linku / Add from link** i podaj `https://github.com/Garliq/heatpump-panel`.
+2. Jeżeli pojawi się wybór typu, wybierz **Dashboard / Panel**. W starszym HACS dodaj repozytorium przez **⋮ → Repozytoria niestandardowe** z typem **Dashboard**.
+3. Zainstaluj opublikowane wydanie HeatPump Panel i odśwież przeglądarkę przez **Ctrl+F5**.
+4. Obie karty korzystają z jednego zasobu `heatpump-panel.js`. Zachowaj adres i parametr wersji utworzony przez Marketplace/HACS. Starszy adres `/hacsfiles/heatpump-panel/heatpump-panel.js` pozostaje obsługiwany. Nie twórz drugiego wpisu tego samego modułu.
+5. W wybranym widoku HA dodaj kartę **HeatPump Panel** (Podgląd pompy) i osobną kartę **Parametry pompy**. Ustaw je w swoim układzie dashboardu. Obie są dostarczane przez ten sam moduł; nie dodawaj drugiego zasobu JavaScript.
 
 Przy zasobach zarządzanych w YAML dodaj moduł samodzielnie i aktualizuj parametr wersji w jego URL po instalacji nowego wydania. Przy przechodzeniu z instalacji ręcznej usuń stary wpis `/local/heatpump-panel.js`, aby ładować jedną kopię.
 
-Szczegóły: [repozytoria niestandardowe HACS](https://www.hacs.xyz/docs/faq/custom_repositories/).
+Szczegóły: [Marketplace i repozytoria niestandardowe](https://www.home-assistant.io/integrations/marketplace/#custom-repositories), [starszy HACS](https://www.hacs.xyz/docs/faq/custom_repositories/).
 
 ## Ręczne przypisania encji
 
@@ -30,11 +32,11 @@ Usunięto także jednorazowe dobieranie przy tworzeniu karty, wybór urządzenia
 
 Przy kilku pompach wpisz ID właściwej pompy w każdej karcie. Pola celowo puste pozostaną puste. Jeśli ID zmieni się w HA, popraw je ręcznie. Pełne ID instalacji pozostają w Twojej konfiguracji HA, poza publicznym kodem projektu. Temperatura ssania **Th** wymaga potwierdzonego wyboru ręcznego. Szczegóły: [przypisania i znaczenie odczytów](docs/PUMP-ENTITIES.md).
 
-Język PL, EN lub DE wybierz w edytorze albo pozostaw język HA. Opcje pokazywania grzałki na schemacie i logo pozostają w edytorze Podglądu. Włączona legenda jest dostępna również po powiększeniu schematu. Parametry pompy zawsze pokazują wszystkie 14 pozycji; nie mają opcji zwijania ani układu bocznego. Układ dostosowuje liczbę kolumn do dostępnej szerokości.
+Język PL, EN lub DE wybierz w edytorze albo pozostaw język HA. Opcje pokazywania grzałki na schemacie i logo pozostają w edytorze Podglądu. Włączona legenda jest dostępna również po powiększeniu schematu. Parametry pompy zawsze pokazują wszystkie 17 pozycji; nie mają opcji zwijania. Układ dostosowuje liczbę kolumn do dostępnej szerokości.
 
 Kliknięcie odczytu otwiera natywne okno encji Home Assistant na zakładce historii. Karta nie rysuje własnego wykresu. Dostępność historii zależy od danych przechowywanych przez HA. W samodzielnym podglądzie demonstracyjnym natywne okno HA jest niedostępne. Animacja korzysta z rzeczywistych odczytów, natomiast trasa czynnika wynika z trybu i flagi odszraniania; nie jest pomiarem położenia zaworu.
 
-Minimalna konfiguracja, jeżeli używasz YAML:
+Szkielet nowej karty, jeżeli używasz YAML. Uzupełnij własne ID; przy aktualizacji zachowaj istniejący blok `entities`:
 
 ```yaml
 type: custom:heatpump-panel
@@ -44,28 +46,32 @@ language: auto
 entities: {}
 grid_options:
   columns: 12
-  rows: 9
+  rows: auto
 ```
 
 ## Osobna karta Parametry pompy
 
-Typ karty to `custom:heatpump-parameters`. Pokazuje w jednej sekcji: zasilanie, powrót, przepływ i różnicę temperatur; tuż przy nich pompę obiegową i grzałkę; dalej pracę sprężarki, częstotliwość i ciśnienia; na końcu wentylator, odszranianie, ECO i tryb cichy. Ikony nieaktywnych stanów są szare, aktywnych kolorowe z zieloną kropką. Brak danych jest oznaczony osobno. Kliknięcie odczytu lub stanu otwiera jego natywną historię HA, bez sterowania w samej karcie.
+Typ karty to `custom:heatpump-parameters`. Na początku pokazuje wiersz **Pobór mocy · Moc cieplna · COP**, następnie zasilanie, powrót, przepływ i różnicę temperatur; tuż przy nich pompę obiegową i grzałkę; dalej pracę sprężarki, częstotliwość i ciśnienia; na końcu wentylator, odszranianie, ECO i tryb cichy. Ikony nieaktywnych stanów są szare, aktywnych kolorowe z zieloną kropką. Brak danych jest oznaczony osobno. Kliknięcie odczytu lub stanu otwiera jego natywną historię HA, bez sterowania w samej karcie.
+
+Po przejściu z 0.3.1 upewnij się, że w `entities` Parametrów są zapisane `power`, `thermal_power` i `cop` z dotychczasowej konfiguracji Podglądu. Jeśli nie, skopiuj te trzy ID ręcznie. Wpisy w Podglądzie nie są usuwane, ale nie są już wyświetlane ani pokazywane w jego edytorze. Karty nie kopiują między sobą encji.
 
 Przy przejściu z 0.2.1 zachowaj konfigurację istniejącego Podglądu. Dodaj drugą kartę, skopiuj do niej zapisany blok `entities` oraz język albo przypisz te same ID w edytorze i zapisz. Możesz skopiować cały YAML starej karty do nowej i zmienić tylko `type` na `custom:heatpump-parameters`; nieużywane pola nie wpływają na wyświetlanie. Usunięcie bloków informacji z Podglądu nie usuwa żadnych zapisanych ID. Każda karta zachowuje własną konfigurację, także po aktualizacji HACS.
 
 Opis: [Parametry pompy](docs/PUMP-PARAMETERS.md). [Przykład konfiguracji](examples/pump-parameters.yaml) zawiera pustą mapę do uzupełnienia własnymi ID. Lokalny podgląd pokazuje obie karty jedna pod drugą.
 
-## Tytuły i jednakowa wysokość
+## Tytuły i naturalna wysokość
 
 W obu kartach ustaw `title` lub pole **Tytuł karty** w edytorze. Własny tekst jest wyświetlany dokładnie tak, jak go wpisano. `title: ""` ukrywa nagłówek. Starsze konfiguracje bez `title` zachowują dotychczasową nazwę do czasu jej zmiany.
 
-Obie karty domyślnie zajmują **9 wierszy** w siatce sekcji HA, czyli 568 px przy standardowych wymiarach siatki. Wypełniają wysokość wybraną w układzie. Parametry rozciągają wiersze bez powiększania tekstu; zawartość przy zbyt małym rozmiarze jest przewijana zamiast ucinana.
+Obie karty mają domyślnie **`rows: auto`**. Wysokość wynika z zawartości. Rozwinięcie legendy zwiększa wysokość Podglądu; nie ma wewnętrznego przewijania głównej karty ani rozciągania wierszy Parametrów. Okno powiększonego schematu zachowuje przewijanie potrzebne do oglądania jego szczegółów.
 
-Jeśli istniejące karty mają różne ustawienia wysokości albo `rows: auto`, ustaw w obu `grid_options.rows: 9` w YAML lub jednakową wysokość w zakładce układu edytora. Zachowaj swoje szerokości `columns`. Dla układu innego niż siatka sekcji wysokość musi zapewniać kontener; samo `getCardSize()` nie ustawia wysokości pikselowej.
+Jeśli w HA zapisałeś wcześniej **`rows: 9`**, zmień je na **`rows: auto`** w istniejącym `grid_options`, zachowując szerokości `columns` i ID encji. Jawna stała wysokość w dashboardzie ma pierwszeństwo przed domyślną wysokością karty i może blokować prawidłowe rozsuwanie układu po otwarciu legendy.
 
-## Automatyczne aktualizacje HACS
+## Aktualizacje Marketplace/HACS
 
-HACS wykrywa nowe wydania i udostępnia encję `update` panelu. Automatyzację użytkownik włącza osobno. Z [blueprintu](blueprints/automation/heatpump-panel/auto-update.yaml) utwórz automatyzację i wybierz encję aktualizacji HeatPump Panel oraz godzinę. Alternatywnie użyj [przykładu YAML](examples/auto-update.yaml); nie uruchamiaj obu wariantów naraz.
+Gdy dostępna jest nowa wersja, możesz zainstalować ją przez **Ustawienia → Aktualizacje** albo stronę HeatPump Panel w Marketplace. Jeżeli nowe wydanie nie jest jeszcze widoczne, użyj menu przy repozytorium **Aktualizuj informacje**, a następnie pobierz wersję. Można też wybrać **Zainstaluj inną wersję** i wskazać konkretny tag. [Instrukcja Marketplace](https://www.home-assistant.io/integrations/marketplace/#keeping-installations-up-to-date).
+
+Marketplace/HACS udostępnia encję `update` panelu. Automatyczne instalowanie aktualizacji użytkownik włącza osobno. Z [blueprintu](blueprints/automation/heatpump-panel/auto-update.yaml) utwórz automatyzację i wybierz encję aktualizacji HeatPump Panel oraz godzinę. Alternatywnie użyj [przykładu YAML](examples/auto-update.yaml); nie uruchamiaj obu wariantów naraz. Ta automatyzacja dotyczy aktualizacji kodu, nie przypisywania encji.
 
 Aktualizację pobiera serwer HA. Otwarte panele wymagają odświeżenia przeglądarki. Przy zasobach zarządzanych w YAML trzeba także zmienić parametr wersji URL. Proces wydań opisuje [instrukcja publikowania](docs/RELEASING.md).
 
@@ -87,11 +93,11 @@ Repozytorium zawiera kod, budowanie, paczkę HACS, dokumentację i publiczne prz
 
 ## English
 
-HeatPump Panel provides separate overview and parameter cards in one JavaScript module. Entity IDs are assigned manually and saved in each card's `entities`. There is no discovery, registry lookup, automatic filling or remapping. Existing IDs remain fixed after updates. Clicking a reading opens the native HA history. Both cards accept `title` and default to 9 rows in the HA sections grid; set the same `grid_options.rows` on existing cards to align their heights.
+HeatPump Panel provides separate overview and parameter cards in one JavaScript module. Entity IDs are assigned manually and saved in each card's `entities`; there is no discovery or automatic filling. Version 0.3.2 moves electrical power, heat output and COP to the parameters card. Both cards use natural height (`rows: auto`); the overview expands when its legend opens, without an internal scrollbar. Existing cards with a fixed row count must be changed to `rows: auto`. Configurable titles and native HA history remain.
 
 ## Deutsch
 
-HeatPump Panel enthält separate Übersichts- und Parameterkarten in einem JavaScript-Modul. Entitäts-IDs werden ausschließlich manuell gewählt und in `entities` gespeichert. Es gibt keine Geräteerkennung, Registerabfrage oder automatische Zuordnung. Gespeicherte IDs bleiben nach Updates erhalten. Messwerte öffnen den nativen HA-Verlauf. Beide Karten unterstützen `title` und belegen standardmäßig 9 Zeilen im HA-Abschnittsraster; gleiche `grid_options.rows` gleichen ihre Höhe an.
+HeatPump Panel enthält separate Übersichts- und Parameterkarten in einem JavaScript-Modul. Entitäts-IDs werden ausschließlich manuell gewählt und in `entities` gespeichert. Version 0.3.2 verschiebt elektrische Leistung, Wärmeleistung und COP in die Parameterkarte. Beide Karten haben eine natürliche Höhe (`rows: auto`); die Übersicht wächst beim Öffnen der Legende ohne interne Bildlaufleiste. Bestehende feste Zeilenzahlen müssen auf `rows: auto` geändert werden. Konfigurierbare Titel und der native HA-Verlauf bleiben erhalten.
 
 ## Licencja i wsparcie rozwoju
 

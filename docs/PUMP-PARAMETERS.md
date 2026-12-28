@@ -1,19 +1,20 @@
 # Parametry pompy
 
-`custom:heatpump-parameters` to osobna karta dostarczana w tym samym module `heatpump-panel.js` co Podgląd pompy. W edytorze wyboru kart HA występuje jako **Parametry pompy**. Jest przeznaczona do ustawienia pod schematem. Nie ma wyboru układu bocznego, kafelków ani zwijanych sekcji.
+`custom:heatpump-parameters` to osobna karta dostarczana w tym samym module `heatpump-panel.js` co Podgląd pompy. W edytorze wyboru kart HA występuje jako **Parametry pompy**. Miejsce ustawiasz w układzie dashboardu; tabela dostosowuje liczbę kolumn do szerokości. Nie ma kafelków ani zwijanych sekcji.
 
 ## Układ
 
-Wszystkie 14 pozycji jest stale widocznych w jednej sekcji. Tematy są rozdzielone wyłącznie delikatnymi liniami, bez dodatkowych nagłówków.
+Wszystkie 17 pozycji jest stale widocznych w jednej sekcji. Tematy są rozdzielone wyłącznie delikatnymi liniami, bez dodatkowych nagłówków.
 
 | Wiersz przy pełnej szerokości | Odczyty |
 | --- | --- |
+| Moc i sprawność | Pobór mocy · Moc cieplna · COP |
 | Obieg wody | Zasilanie · Powrót · Przepływ wody · Różnica temperatur |
 | Stany obiegu wody | Pompa obiegowa · Grzałka elektryczna |
 | Sprężarka | Praca sprężarki · Częstotliwość · Wysokie ciśnienie · Niskie ciśnienie |
 | Pozostałe stany i odczyty | Wentylator · Odszranianie · ECO · Tryb cichy |
 
-Tekst etykiet ma 11 px, wartości 12 px. Na węższych ekranach tabela przechodzi w dwie kolumny, a na bardzo wąskich w jedną, zachowując kolejność. To dostosowanie do szerokości tej samej karty pod schematem.
+Tekst etykiet ma 11 px, wartości 12 px. Wiersz mocy i COP ma trzy kolumny. Pozostałe odczyty na węższych ekranach przechodzą w dwie kolumny, a całość na bardzo wąskich w jedną, zachowując kolejność.
 
 Aktywne stany mają kolorowe ikony i zielone kropki. Nieaktywne — szare ikony i kropki. Nieznany stan lub brak encji pokazuje szarą ikonę, kreskę zamiast kropki i tekst „Brak danych”; nie jest traktowany jako wyłączenie. Zerowa częstotliwość sprężarki i zerowe obroty wentylatora też mają szare ikony.
 
@@ -24,11 +25,11 @@ Aktywne stany mają kolorowe ikony i zielone kropki. Nieaktywne — szare ikony 
 3. Przepisz te same ID w edytorze albo skopiuj konfigurację Podglądu do nowej karty, zmieniając wyłącznie `type` na `custom:heatpump-parameters`.
 4. Zapisz nową kartę. Obie korzystają z zapisanych ID; wyświetlanie ani aktualizacja HACS nie dobierają encji ponownie.
 
-Edytor Parametrów pokazuje wyłącznie 14 używanych pól. Pola dodatkowe zachowane po skopiowaniu konfiguracji Podglądu nie są usuwane przy edycji. Logo i pokazywanie grzałki na schemacie należą wyłącznie do Podglądu; pozycja grzałki w Parametrach jest stale widoczna.
+Edytor Parametrów pokazuje 17 używanych pól. Przy przejściu z 0.3.1 ręcznie skopiuj do Parametrów ID `power`, `thermal_power` i `cop`, jeśli nie zostały wcześniej skopiowane razem z całą mapą Podglądu. Karta nie dobiera ani nie kopiuje ich sama. Dodatkowe ID pozostają zachowane; trzy przeniesione pola w Podglądzie są ukryte w edytorze, ale nie są usuwane z konfiguracji. Logo i pokazywanie grzałki na schemacie należą wyłącznie do Podglądu.
 
 Od 0.3.1 wszystkie encje wybiera się ręcznie. Nie ma przycisku uzupełniania, wyboru urządzenia ani dobierania przy dodawaniu karty. Zapisane ID pozostają stałe. Dawne opcje `auto_entities` i `device_id` są ignorowane i pomijane przy ponownym zapisie przez edytor.
 
-Używane klucze: `supply`, `return`, `flow`, `delta`, `pump_on`, `heater`, `compressor_on`, `frequency`, `high_pressure`, `low_pressure`, `fan`, `defrost`, `eco`, `quiet`. Znaczenie i jednostki źródeł: [mapa encji](PUMP-ENTITIES.md).
+Używane klucze: `power`, `thermal_power`, `cop`, `supply`, `return`, `flow`, `delta`, `pump_on`, `heater`, `compressor_on`, `frequency`, `high_pressure`, `low_pressure`, `fan`, `defrost`, `eco`, `quiet`. Pobór mocy jest przeliczany z W na kW, jeśli taką jednostkę ma sensor; moc cieplna powinna być w kW. COP pochodzi bezpośrednio ze wskazanego sensora. Znaczenie i jednostki źródeł: [mapa encji](PUMP-ENTITIES.md).
 
 ## Historia
 
@@ -43,4 +44,4 @@ Lokalny podgląd demonstracyjny pokazuje dwie karty jedna pod drugą. Natywne ok
 
 Ustaw `title` lub pole **Tytuł karty** w edytorze. Pusty tekst ukrywa nagłówek; brak parametru zachowuje starszą nazwę. Własny tytuł nie jest tłumaczony ani pobierany z urządzenia.
 
-Parametry i Podgląd mają wspólną domyślną wysokość 9 wierszy siatki sekcji HA. Aby wyrównać istniejące karty ustaw w obu `grid_options.rows: 9`; zachowaj swoje szerokości. Wiersze Parametrów rozciągają się na dostępną wysokość bez zmiany rozmiaru tekstu. Układ inny niż siatka sekcji musi sam zapewniać wspólną wysokość. Przy zbyt małej wysokości zawartość jest przewijana, zamiast ucinana.
+Parametry i Podgląd mają naturalną wysokość (`rows: auto`). Wiersze Parametrów nie są sztucznie rozciągane; rozwinięcie legendy zwiększa główną kartę bez wewnętrznego przewijania. W istniejących konfiguracjach z 0.3.1 zmień `grid_options.rows: 9` na `rows: auto`, zachowując szerokości i encje. [Instrukcja aktualizacji 0.3.2](releases/v0.3.2.md).

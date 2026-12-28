@@ -30,13 +30,13 @@ Poniższa tabela pomaga wybrać właściwe sensory ręcznie. Nie jest profilem w
 | quiet, eco | Właściwy switch ustawienia trybu cichego / ECO, odczytywany bez wywoływania usług |
 | suction | Wybór ręczny: znaczenie sensora „temperatura powrotu powietrza” jako Th nie jest potwierdzone |
 
-Karty nie przeliczają bar na kPa ani W na kW dla mocy cieplnej. Podgląd zachowuje obsługę W/kW dla poboru elektrycznego. COP pochodzi ze wskazanego sensora; jego definicja w lokalnych źródłach York używa ilorazu liczników energii, więc nie należy traktować go bez potwierdzenia jako niezależnego pomiaru chwilowego COP.
+Karty nie przeliczają bar na kPa ani W na kW dla mocy cieplnej. Pobór elektryczny w Parametrach zachowuje obsługę W/kW. COP pochodzi ze wskazanego sensora; jego definicja w lokalnych źródłach York używa ilorazu liczników energii, więc nie należy traktować go bez potwierdzenia jako niezależnego pomiaru chwilowego COP.
 
 ## Tytuł i wysokość
 
 `title` jest tekstem nagłówka i ma własne pole w edytorze. Pusty tekst ukrywa nagłówek, brak opcji zachowuje dotychczasową nazwę. Nazwa nie jest pobierana z urządzenia ani encji.
 
-Obie karty domyślnie mają `getGridOptions(): {columns: 12, rows: 9, min_rows: 6}`. W siatce sekcji HA 9 wierszy to 568 px przy standardowym rozmiarze 56 px i odstępie 8 px. Aby wyrównać istniejące karty, ustaw w obu tę samą liczbę `grid_options.rows`, np. 9; zachowaj swoje szerokości. Jawne `rows: auto` oznacza naturalną wysokość i nie zapewnia wyrównania. Poza siatką sekcji rozmiar musi zapewniać kontener.
+Obie karty mają domyślnie `getGridOptions(): {columns: 12, rows: "auto"}`. Główna karta zwiększa wysokość po otwarciu legendy; nie zawiera wewnętrznego obszaru przewijania. W istniejącym YAML z 0.3.1 zmień `grid_options.rows: 9` na `rows: auto`, zachowując swoje szerokości i cały blok `entities`. Moduł nie zmienia zapisanej konfiguracji dashboardu. [Instrukcja aktualizacji 0.3.2](releases/v0.3.2.md).
 
 ## Historia Home Assistant
 
