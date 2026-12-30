@@ -260,6 +260,7 @@ class Controller:
         return numeric(e.state)
 
     async def switch(self, role, value):
+        if not self.running: raise HomeAssistantError("Controller stopped")
         current = self.flag(role)
         if current == value: return
         entity = self.settings["entities"][role]
@@ -273,6 +274,7 @@ class Controller:
         return low, high, step
 
     async def set_number(self, role, value):
+        if not self.running: raise HomeAssistantError("Controller stopped")
         low, high, step = self.number_bounds(role)
         value = numeric(value)
         if not low <= value <= high: raise ValueError("Target outside device range")
@@ -491,8 +493,11 @@ class Controller:
             elif not dhw["enabled"]: await self.end_boost("stopped")
             elif self.number("tank","°C") >= self.boost["target"]: await self.end_boost("reached")
         if self.restore:
-            await self.set_number("cwu_target", self.restore["target"])
-            if not dhw["schedule"] or not dhw["enabled"]: await self.switch("cwu_enable", self.restore["enabled"] and dhw["enabled"])
+            if not dhw["schedule"] or not dhw["enabled"]:
+                await self.set_number("cwu_target", self.restore["target"])
+                await self.switch("cwu_enable", self.restore["enabled"] and dhw["enabled"])
+            # With an enabled schedule, apply its current interval directly below.
+            # Do not briefly write the pre-boost target before the scheduled one.
             self.restore = None
             await self.persist()
         if not dhw["enabled"]: return {"cwu_code":"off", "boost":False}
