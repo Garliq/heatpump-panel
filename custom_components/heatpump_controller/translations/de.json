@@ -1,0 +1,14 @@
+{
+  "title": "HeatPump Controller",
+  "config": {
+    "step": {
+      "user": {
+        "title": "HeatPump Controller",
+        "description": "Erstellen Sie eine Steuerung und ordnen Sie ihren Statussensor und die Geräteentitäten in den HeatPump-Karten zu.",
+        "data": {
+          "name": "Name der Steuerung"
+        }
+      }
+    }
+  }
+}

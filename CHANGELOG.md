@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+- Added multilingual production Controls, Heating Settings and Hot Water Settings cards with explicit manual HA bindings.
+- Added a separately installed persistent HA controller for multipoint custom curves, conditional corrections, weekly DHW scheduling and independent one-hour boost.
+- Embedded approved production graphics; removed dependence on local preview files. Existing read-only card types and assignments remain compatible.
+- English landing page, Polish/German guides and complete installation/release notes. No simulation, private IDs or tests included.
+- See [0.4.0 release and required companion setup](docs/releases/v0.4.0.md).
+
 ## 0.3.3
 
 - Zwiększono maksymalną szerokość schematu w głównej karcie z 680 do 710 px, zachowując proporcje SVG i naturalną wysokość karty.

@@ -1,0 +1,14 @@
+{
+  "title": "HeatPump Controller",
+  "config": {
+    "step": {
+      "user": {
+        "title": "HeatPump Controller",
+        "description": "Create a controller, then assign its status sensor and device entities in the HeatPump cards.",
+        "data": {
+          "name": "Controller name"
+        }
+      }
+    }
+  }
+}

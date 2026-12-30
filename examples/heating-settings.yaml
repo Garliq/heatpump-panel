@@ -1,0 +1,7 @@
+# Heating Settings: select the same controller status sensor as Controls.
+type: custom:heatpump-heating-settings
+language: auto
+controller: ""
+grid_options:
+  columns: 24
+  rows: auto

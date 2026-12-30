@@ -54,7 +54,7 @@ class HeatPumpPanel extends HTMLElement {
     this.render();
   }
   set hass(value){
-    const before=this._hass;this._hass=value;
+    const before=this._hass;this._hass=value;hppUpdateCatalog(value?.language);
     if(!this.config)return;
     if(before?.language!==value?.language)this.render();
     else if(this.widget)this.widget.hass=value;

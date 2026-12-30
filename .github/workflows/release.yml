@@ -20,6 +20,10 @@ jobs:
           node-version: 24
       - run: node build.cjs --check
       - run: node --check heatpump-panel.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python build-controller.py
   release:
     needs: build
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
@@ -33,10 +37,14 @@ jobs:
           node-version: 24
       - name: Verify the release version and bundle
         run: node build.cjs --check --tag "$GITHUB_REF_NAME"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python build-controller.py
       - name: Publish stable release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" heatpump-panel.js \
+          gh release create "$GITHUB_REF_NAME" heatpump-panel.js heatpump-controller.zip \
             --verify-tag --title "HeatPump Panel $GITHUB_REF_NAME" \
             --notes-file "docs/releases/$GITHUB_REF_NAME.md"

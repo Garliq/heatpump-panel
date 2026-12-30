@@ -10,3 +10,7 @@ Thumbs.db
 /.vscode/
 /*.code-workspace
 /preview.cjs
+
+heatpump-controller.zip
+__pycache__/
+*.pyc

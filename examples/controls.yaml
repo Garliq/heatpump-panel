@@ -1,0 +1,8 @@
+# Select a HeatPump Controller status sensor in the graphical editor.
+# Empty on purpose: no private/default device assignments.
+type: custom:heatpump-control
+language: auto
+controller: ""
+grid_options:
+  columns: 24
+  rows: auto
