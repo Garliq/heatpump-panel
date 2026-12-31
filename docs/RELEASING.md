@@ -1,66 +1,21 @@
-# Publikowanie HeatPump Panel
+# Releasing HeatPump Panel
 
-## Układ projektu
+The repository is one HACS **Integration**, located under `custom_components/heatpump_controller`. That folder contains all Python, translations, license and built frontend needed at runtime. Top-level sources/build tools are for maintainers only. Local workshop, tests, simulations, private exports and IDs remain outside Git.
 
-Repozytorium GitHub: [Garliq/heatpump-panel](https://github.com/Garliq/heatpump-panel).
-Zawiera źródła `src/`, skrypt `build.cjs`, manifest HACS, gotowy moduł JavaScript,
-licencję, dokumentację, blueprint i publiczne przykłady konfiguracji.
+1. Set the same version in package.json, the integration manifest and const.py. Update CHANGELOG, the current README/guides and docs/releases/vVERSION.md. Never move a published tag.
+2. Run `node build.cjs`. It generates both the source-tree compatibility bundle and the same bundle under the integration's www/ folder, embedding production graphics.
+3. Run `node build.cjs --check --tag vVERSION` and `python build-integration.py`. These parse/build without executing tests or importing HA. The optional complete archive heatpump-panel.zip is ignored by Git.
+4. Commit production sources, both generated frontend copies, graphics, documentation and workflow changes; push main when publication is authorized.
+5. Verify Build and release and **HACS integration validation**. Do not invoke tests as part of publishing when the user has prohibited them.
+6. Create and push a matching annotated tag. The release workflow checks both bundles/version, builds the full integration archive and creates GitHub Release from docs/releases/TAG.md.
+7. Verify the release/tag, notes and asset digest. HACS installs the integration folder from the tagged repository. An archive is optional for maintainers; users do not manually install another component.
 
-Lokalny katalog `pomocnicze`, umieszczony obok repozytorium, zawiera podgląd,
-dane demonstracyjne, testy, ustawienia lokalnych narzędzi, eksporty encji i notatki.
-Nie należy dodawać go do repozytorium ani do paczki HACS. Obraz `docs/preview.png`
-pozostaje publiczną częścią dokumentacji.
+## Installation model and migration
 
-## Przygotowanie wydania
+Fresh installs and all subsequent updates use HACS/Marketplace type Integration. HA serves/loads the frontend through the integration lifecycle; it is not a separately managed Dashboard resource. The domain remains heatpump_controller for compatibility with the first controller release.
 
-1. Ustaw numer w `package.json`, uzupełnij `CHANGELOG.md` i przygotuj opis wydania w `docs/releases/vWERSJA.md`, np. `docs/releases/v0.4.0.md`. Opisz końcowe zmiany i wymagane kroki aktualizacji, bez prywatnych ID. Workflow używa tego pliku jako treści GitHub Release.
-2. Przejrzyj zmiany w źródłach i dokumentacji.
-3. W katalogu repozytorium zbuduj paczkę i sprawdź jej zgodność z wersją wydania:
+Users of the earlier Dashboard category need a one-time migration; do not claim a Dashboard update automatically changes its type. Follow docs/MIGRATION.md, retaining card YAML and sensor/accounting data. The old sterowanie_pc is not removed or imported automatically. There is no accounting migration without reviewing the actually installed code.
 
-   ```powershell
-   node build.cjs
-   node build.cjs --check --tag v0.4.0
-   ```
+## Donation support
 
-   Dla kolejnego wydania zastąp `v0.4.0` właściwym numerem. Lokalny podgląd i ręczne
-   testy są dostępne w osobnym warsztacie; GitHub Actions ich nie uruchamia.
-4. Zapisz zatwierdzone zmiany w Git, uwzględniając wygenerowany `heatpump-panel.js`,
-   i wyślij je na `main` po uzgodnieniu publikacji.
-5. Sprawdź wyniki **Build and release** oraz **HACS validation** w GitHub Actions.
-   Walidacja wymaga opisu, tematów, licencji i obrazu w README repozytorium.
-6. Po uzgodnieniu wydania utwórz i wyślij pasujący tag:
-
-   ```powershell
-   git tag -a v0.4.0 -m "HeatPump Panel 0.3.2"
-   git push origin v0.4.0
-   ```
-
-7. Workflow sprawdzi paczkę i utworzy GitHub Release z treścią pliku
-   `docs/releases/TAG.md` oraz załącznikiem `heatpump-panel.js`. Marketplace/HACS pobierze ten plik. Sam tag bez wydania nie wystarcza
-   do wersjonowanych aktualizacji. Nie potrzeba archiwum ZIP ani publikacji npm.
-8. Użytkownik instaluje kartę przez HACS zgodnie z README. Automatyczne aktualizacje
-   wymagają osobnego włączenia blueprintu i wybrania encji aktualizacji tego panelu.
-
-Workflow odrzuca tag niezgodny z `package.json` i nieaktualną paczkę. Obsługuje
-stabilne wersje `MAJOR.MINOR.PATCH`. Już opublikowanego tagu nie przenoś na inny commit.
-W razie nieudanej publikacji sprawdź komunikat Actions i stan GitHub Release przed ponowieniem.
-
-## Wsparcie finansowe
-
-Kanał wpłat nie jest jeszcze skonfigurowany. Lokalny wzór `FUNDING.yml` znajduje się
-w `pomocnicze/notatki`, poza repozytorium. Po wybraniu rzeczywistego kanału wsparcia
-przygotuj `.github/FUNDING.yml` i dodaj uzgodniony link do README.
-
-## Dokumentacja
-
-- [Wymagania HACS dla kart](https://www.hacs.xyz/docs/publish/plugin/)
-- [Manifest i wersje HACS](https://www.hacs.xyz/docs/publish/start/)
-- [Walidacja HACS](https://www.hacs.xyz/docs/publish/action/)
-- [Przycisk wsparcia GitHub](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository)
-
-
-## Controller and graphics from 0.4.0
-
-Run `python build-controller.py` to parse Python/JSON source and create `heatpump-controller.zip` without importing HA or executing tests. Keep the archive out of Git; the release workflow builds it from source and attaches it alongside the JavaScript. Match the controller manifest and package.json versions. HACS Dashboard installs JavaScript only; document the separate companion installation/update in every applicable release.
-
-The JavaScript build embeds approved PNGs from assets/. Keep sources for rebuilding, with no references to local preview paths. Catalog names share HeatPump and follow the HA language. No production file may depend on the simulation, a local filesystem path, private default entity IDs or browser control timers. GitHub Actions performs build/syntax checks only.
+A funding channel has not yet been configured. Only add an actual user-approved donation URL. License GPL-3.0-only.

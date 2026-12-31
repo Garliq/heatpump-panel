@@ -1,6 +1,6 @@
 # Parametry pompy
 
-`custom:heatpump-parameters` to osobna karta dostarczana w tym samym module `heatpump-panel.js` co Podgląd pompy. W edytorze wyboru kart HA występuje jako **Parametry pompy**. Miejsce ustawiasz w układzie dashboardu; tabela dostosowuje liczbę kolumn do szerokości. Nie ma kafelków ani zwijanych sekcji.
+`custom:heatpump-parameters` to osobna karta dostarczana w tym samym module `heatpump-panel.js` co Podgląd pompy. W edytorze wyboru kart HA występuje z prefiksem **HeatPump** i nazwą przetłumaczoną według języka HA. Od0.5.0 karty ładuje jedna integracja HACS HeatPump Panel; nie dodawaj osobnego zasobu JavaScript. [Przejście ze starszego Dashboard](MIGRATION.md). Miejsce ustawiasz w układzie dashboardu; tabela dostosowuje liczbę kolumn do szerokości. Nie ma kafelków ani zwijanych sekcji.
 
 ## Układ
 

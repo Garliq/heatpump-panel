@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+- Unified distribution as one HACS Integration containing backend, frontend and graphics. No manual companion installation.
+- Automatic versioned frontend registration with correct multi-entry unload handling. Existing controller domain, entry IDs, unique IDs and storage preserved.
+- Added explicit one-time Dashboard-to-Integration migration and legacy-code inventory, preserving accounting and history. No automatic deletion or ledger reset.
+- Integration-category HACS validation, complete package build and current EN/PL/DE installation guides. [Release and required migration](docs/releases/v0.5.0.md).
+
 ## 0.4.0
 
 - Added multilingual production Controls, Heating Settings and Hot Water Settings cards with explicit manual HA bindings.

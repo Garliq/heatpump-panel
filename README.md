@@ -4,7 +4,7 @@ Multilingual Home Assistant dashboard cards with a persistent controller for spa
 
 **[Polski](docs/README.pl.md) · [Deutsch](docs/README.de.md)**
 
-## Version 0.4.0
+## Version 0.5.0 — one HACS integration
 
 Search for **HeatPump** in the dashboard card picker:
 
@@ -18,21 +18,21 @@ Search for **HeatPump** in the dashboard card picker:
 
 Card names and UI follow the Home Assistant language, with a manual EN/PL/DE override and English fallback. Titles are configurable. Existing overview/parameter card types and saved entity assignments remain compatible.
 
-**The three new cards require the companion HeatPump Controller integration.** HACS installs the dashboard module; it does not install Python integrations from a dashboard repository. The companion is a separate `heatpump-controller.zip` asset in the same release. Install it once as described below. Existing read-only cards work without it.
+**One HACS/Marketplace installation includes everything:** server-side execution, all five cards, graphics and translations. Install this repository as an **Integration**, not a Dashboard plugin. The integration serves and loads its cards automatically; no separate controller ZIP, JavaScript download or dashboard-resource entry is needed.
 
 ## Installation and update
 
-1. Add [Garliq/heatpump-panel](https://github.com/Garliq/heatpump-panel) as a custom **Dashboard** repository in Marketplace/HACS and install **0.4.0**.
-2. Keep the existing JavaScript resource managed by HACS. Do not register a second copy. Refresh the browser after the update.
-3. For the new controls/settings, download **heatpump-controller.zip** from [Releases](https://github.com/Garliq/heatpump-panel/releases/tag/v0.4.0). Extract its `custom_components/heatpump_controller` directory into your HA configuration directory, preserving that structure, then restart HA.
-4. Open **Settings → Devices & services → Add integration → HeatPump Controller**. Give the controller a name. It creates a status sensor; no devices or actuator entities are discovered or assigned.
-5. Add the new HeatPump cards. In each graphical card editor, manually select the **same controller status sensor** for the same pump.
-6. In Heating Settings and Hot Water Settings, assign your existing device entities and exact mode labels, then save. Configure profiles and all seven weekdays before enabling a custom curve or the schedule. [Full setup and execution contract](docs/CONTROLLER.md).
-7. Disable previous automation writing to the same actuators before enabling this controller. This package does not modify or install an older `sterowanie_pc` integration.
+1. Add [Garliq/heatpump-panel](https://github.com/Garliq/heatpump-panel) as a custom **Integration** repository in Marketplace/HACS and install **0.5.0**.
+2. Restart HA when requested, then open **Settings → Devices & services → Add integration → HeatPump Panel**. Give the controller a name. No physical device or entity is automatically selected.
+3. Refresh the browser. Search for **HeatPump** in the dashboard card picker. Overview and Parameters keep their existing `entities`; the new cards let you explicitly select the integration's status sensor.
+4. In Heating Settings and Hot Water Settings, assign your existing device entities and exact mode labels, then save. Configure profiles and all seven weekdays before enabling a custom curve or the schedule. [Full setup and execution contract](docs/CONTROLLER.md).
+5. Subsequent HACS integration updates replace Python, frontend, graphics and translations together. Restart HA when requested, then refresh browsers. Do not copy files or register another JavaScript resource.
 
-For several pumps, create a separate controller entry and status sensor per pump. Assign each card explicitly. The controller rejects overlapping actuators in other loaded controller entries.
+**Already installed as a Dashboard plugin, or have earlier custom control code? Read [Migration and cleanup](docs/MIGRATION.md) first.** Reclassifying the old HACS entry is a one-time migration, not an ordinary Dashboard update. Preserve your dashboard/card YAML, fixed assignments, device entities, energy totals and Recorder history. Do not delete the whole older `sterowanie_pc` integration: it may also provide energy/cost accounting.
 
-The companion integration is **not automatically updated by the dashboard HACS update**. On later releases, install the matching companion archive and restart HA when the release notes require it. This release has syntax/build checks only; automated and device tests were not run.
+For several pumps, create a separate controller entry and status sensor per pump. Assign each card explicitly. The controller rejects overlapping actuators in other loaded controller entries. The technical domain `heatpump_controller` remains unchanged from 0.4.0, preserving manually installed controller entries, status sensor unique IDs and saved plans when HACS takes ownership of that same folder.
+
+The repository contains no automated or device tests. This release has build/syntax and HACS integration validation only.
 
 ## What the controller does
 
@@ -77,11 +77,11 @@ Only production source, build tools, graphics, documentation and public configur
 
 ```text
 node build.cjs
-node build.cjs --check --tag v0.4.0
-python build-controller.py
+node build.cjs --check --tag v0.5.0
+python build-integration.py
 ```
 
-These build and parse the release artifacts; they do not execute tests. The dashboard bundle embeds its graphics so HACS needs only `heatpump-panel.js`. The companion archive contains only its Python/JSON integration files. [Release notes](docs/releases/v0.4.0.md) · [Changelog](CHANGELOG.md) · [Release process](docs/RELEASING.md) · [Graphics](docs/ASSETS.md).
+These build and parse the release artifacts; they do not execute tests. The integration folder contains the generated frontend with embedded graphics. HACS installs the complete folder from the selected release tag. The optional `heatpump-panel.zip` release archive contains that same complete integration; users do not need to download it manually. [Release notes](docs/releases/v0.5.0.md) · [Changelog](CHANGELOG.md) · [Release process](docs/RELEASING.md) · [Graphics](docs/ASSETS.md).
 
 ## License and support
 

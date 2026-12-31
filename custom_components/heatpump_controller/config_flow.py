@@ -5,8 +5,9 @@ try:
 except ImportError:  # Older supported Home Assistant versions.
     import voluptuous as vol
 from homeassistant import config_entries
+from .const import DOMAIN
 
-class ConfigFlow(config_entries.ConfigFlow, domain="heatpump_controller"):
+class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
     async def async_step_user(self, user_input=None):
         if user_input is not None:

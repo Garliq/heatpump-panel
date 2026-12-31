@@ -1,9 +1,9 @@
 {
-  "title": "HeatPump Controller",
+  "title": "HeatPump Panel",
   "config": {
     "step": {
       "user": {
-        "title": "HeatPump Controller",
+        "title": "HeatPump Panel",
         "description": "Utwórz sterownik, następnie przypisz jego czujnik statusu i encje urządzenia w kartach HeatPump.",
         "data": {
           "name": "Nazwa sterownika"

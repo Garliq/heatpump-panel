@@ -1,7 +1,7 @@
 {
   "domain": "heatpump_controller",
-  "name": "HeatPump Controller",
-  "version": "0.4.0",
+  "name": "HeatPump Panel",
+  "version": "0.5.0",
   "config_flow": true,
   "documentation": "https://github.com/Garliq/heatpump-panel/blob/main/docs/CONTROLLER.md",
   "issue_tracker": "https://github.com/Garliq/heatpump-panel/issues",
@@ -9,6 +9,8 @@
     "@Garliq"
   ],
   "dependencies": [
+    "frontend",
+    "http",
     "websocket_api"
   ],
   "iot_class": "local_push",

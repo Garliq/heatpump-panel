@@ -1,9 +1,9 @@
 {
-  "title": "HeatPump Controller",
+  "title": "HeatPump Panel",
   "config": {
     "step": {
       "user": {
-        "title": "HeatPump Controller",
+        "title": "HeatPump Panel",
         "description": "Create a controller, then assign its status sensor and device entities in the HeatPump cards.",
         "data": {
           "name": "Controller name"

@@ -1,4 +1,4 @@
-# Select a HeatPump Controller status sensor in the graphical editor.
+# Select a HeatPump Panel status sensor in the graphical editor.
 # Empty on purpose: no private/default device assignments.
 type: custom:heatpump-control
 language: auto

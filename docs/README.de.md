@@ -1,13 +1,11 @@
-# HeatPump Panel — Anleitung
+# HeatPump Panel — eine HACS-Installation
 
 [English](../README.md)
 
-Fünf HA-Karten: Übersicht, Parameter, Steuerung, Heizungseinstellungen und Warmwassereinstellungen. Suchen Sie nach HeatPump. EN/PL/DE nach HA-Sprache oder manueller Auswahl.
+Das Paket enthält Karten, HA-Steuerung, Grafiken und EN/PL/DE-Übersetzungen. Alles wird als eine Integration installiert und aktualisiert.
 
-## 0.4.0
+Fügen Sie https://github.com/Garliq/heatpump-panel in Marketplace/HACS als Integration hinzu, installieren Sie 0.5.0 und starten Sie HA neu, wenn es dazu auffordert. Fügen Sie HeatPump Panel unter Geräte & Dienste hinzu, aktualisieren Sie den Browser und suchen Sie HeatPump im Kartenkatalog. Wählen Sie den Statussensor in den neuen Karten und ordnen Sie Geräteentitäten manuell zu. Kein separates Modul und kein manueller JS-Ressourceneintrag.
 
-Installieren Sie 0.4.0 über HACS/Marketplace als Dashboard. Für die neuen Karten laden Sie heatpump-controller.zip aus dem Release, kopieren custom_components/heatpump_controller in Ihre HA-Konfiguration und starten HA neu. Fügen Sie HeatPump Controller hinzu. Wählen Sie dessen Statussensor in den Karteneditoren. Ordnen Sie die Geräteentitäten manuell zu und tragen Sie die genauen Betriebsartbezeichnungen ein. Speichern Sie Profile und einen Plan für jeden Wochentag, bevor Sie diese aktivieren. Deaktivieren Sie bisherige Automationen für dieselben Stellglieder.
+Bei einem bisherigen Dashboard-Eintrag oder älterer Steuerungssoftware lesen Sie zuerst die Migration. Karten, Entitäten, Abrechnung und Verlauf bleiben erhalten. Älteres sterowanie_pc kann Abrechnung enthalten: nicht pauschal entfernen. Der bisherige Dashboard-Typ muss einmalig auf Integration umgestellt werden. Domäne und Daten des Moduls 0.4.0 bleiben erhalten. Keine Tests ausgeführt.
 
-HACS aktualisiert nur die Karten. Die Steuerungsintegration wird separat installiert/aktualisiert. Übersicht und Parameter funktionieren ohne sie; Entitäten, Titel und rows: auto bleiben erhalten. Befehle erfordern HA-Administratorrechte. Zeitplan, eigene Kennlinie und einstündiges Aufheizen laufen in HA auch bei geschlossenem Browser. Einmaliges Aufheizen ist vom Zeitplan unabhängig; danach gelten vorherige Einstellungen oder der aktuelle Plan. Fehlende Daten werden nicht durch Beispiele ersetzt. Keine automatisierten oder Gerätetests ausgeführt.
-
-[Controller setup and entity roles](CONTROLLER.md) · [Release 0.4.0](releases/v0.4.0.md) · [GPL-3.0-only](../LICENSE)
+[Migration](MIGRATION.md) · [Konfiguracja / Einrichtung](CONTROLLER.md) · [0.5.0](releases/v0.5.0.md) · [GPLv3](../LICENSE)

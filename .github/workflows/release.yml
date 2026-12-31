@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python build-controller.py
+      - run: python build-integration.py
   release:
     needs: build
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
@@ -40,11 +40,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python build-controller.py
+      - run: python build-integration.py
       - name: Publish stable release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" heatpump-panel.js heatpump-controller.zip \
+          gh release create "$GITHUB_REF_NAME" heatpump-panel.zip \
             --verify-tag --title "HeatPump Panel $GITHUB_REF_NAME" \
             --notes-file "docs/releases/$GITHUB_REF_NAME.md"

@@ -1,9 +1,9 @@
 {
   "name": "heatpump-panel",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "license": "GPL-3.0-only",
-  "description": "Multilingual heat pump dashboard cards and persistent Home Assistant controller",
+  "description": "One HACS integration with multilingual heat pump cards and persistent HA controls",
   "engines": {
     "node": ">=22"
   },

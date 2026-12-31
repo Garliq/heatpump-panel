@@ -11,8 +11,8 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Validate as a HACS Dashboard repository
+      - name: Validate as a HACS integration repository
         uses: hacs/action@main
         with:
-          category: plugin
+          category: integration
           comment: false

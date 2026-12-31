@@ -26,14 +26,17 @@ if (/\b(?:sensor|switch|number|binary_sensor)\.(?:sterownik_|serwerownia_|cwu_|p
 for (const file of ["views.js", "pump-parameters.js", "monitor-source.js"]) {
   if (/\.callService\(|\.callWS\(/.test(fs.readFileSync(path.join(__dirname, "src", file), "utf8"))) throw Error("Write API in read-only card");
 }
-if (manifest.filename !== "heatpump-panel.js") throw Error("Unexpected HACS filename");
-new Script(built, { filename: manifest.filename });
-const target = path.join(__dirname, manifest.filename);
-if (values.check) {
-  if (!fs.existsSync(target) || fs.readFileSync(target, "utf8").replace(/\r\n/g, "\n") !== built) {
-    throw Error("heatpump-panel.js is missing or outdated. Run node build.cjs and commit the generated file.");
+if (manifest.filename !== undefined || manifest.zip_release) throw Error("Use the HACS integration layout, not a separate dashboard download");
+new Script(built, { filename: "heatpump-panel.js" });
+const targets = [path.join(__dirname, "heatpump-panel.js"), path.join(__dirname, "custom_components", "heatpump_controller", "www", "heatpump-panel.js")];
+for (const target of targets) {
+  if (values.check) {
+    if (!fs.existsSync(target) || fs.readFileSync(target, "utf8").replace(/\r\n/g, "\n") !== built) {
+      throw Error(`${target} is missing or outdated. Run node build.cjs and commit both generated copies.`);
+    }
+  } else {
+    fs.mkdirSync(path.dirname(target), {recursive:true});
+    fs.writeFileSync(target, built);
   }
-} else {
-  fs.writeFileSync(target, built);
 }
 console.log(`HeatPump Panel v${pkg.version}: ${values.check ? "bundle verified" : "bundle built"}`);

@@ -7,11 +7,21 @@ except ImportError:  # Older supported Home Assistant versions.
 from homeassistant.components import websocket_api
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.const import Platform
+from homeassistant.components.frontend import add_extra_js_url, remove_extra_js_url
+from homeassistant.components.http import StaticPathConfig
+from homeassistant.config_entries import ConfigEntryState
+from homeassistant.helpers import config_validation as cv
+from pathlib import Path
+from .const import DOMAIN, SCRIPT_URL, STATIC_URL
 from .controller import Controller
 
-DOMAIN = "heatpump_controller"
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 async def async_setup(hass, config):
+    # Register once per process, not once per pump/config entry.
+    await hass.http.async_register_static_paths([
+        StaticPathConfig(STATIC_URL, str(Path(__file__).parent / "www"), False)
+    ])
     for command in (get, save, control):
         websocket_api.async_register_command(hass, command)
     return True
@@ -21,11 +31,16 @@ async def async_setup_entry(hass, entry):
     await controller.load()
     await hass.config_entries.async_forward_entry_setups(entry, [Platform.SENSOR])
     await controller.start()
+    # HA loads this as a module. No Lovelace resource or YAML editing is needed.
+    add_extra_js_url(hass, SCRIPT_URL)
     return True
 
 async def async_unload_entry(hass, entry):
     if await hass.config_entries.async_unload_platforms(entry, [Platform.SENSOR]):
         entry.runtime_data.stop()
+        if not any(other.entry_id != entry.entry_id and other.state is ConfigEntryState.LOADED
+                   for other in hass.config_entries.async_entries(DOMAIN)):
+            remove_extra_js_url(hass, SCRIPT_URL)
         return True
     return False
 

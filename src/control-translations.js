@@ -9,7 +9,7 @@ controller|Controller status sensor|Czujnik statusu sterownika|Statussensor der 
 title|Card title|Tytuł karty|Kartentitel
 language|Language|Język|Sprache
 auto_language|Home Assistant language|Język Home Assistant|Sprache von Home Assistant
-setup|Install HeatPump Controller and select its status sensor in the card editor.|Zainstaluj HeatPump Controller i wybierz jego czujnik statusu w edytorze karty.|Installieren Sie HeatPump Controller und wählen Sie dessen Statussensor im Karteneditor.
+setup|Add the HeatPump Panel integration and select its status sensor in the card editor.|Dodaj integrację HeatPump Panel i wybierz jej czujnik statusu w edytorze karty.|Fügen Sie HeatPump Panel hinzu und wählen Sie dessen Statussensor im Karteneditor.
 admin|Administrator access is required for controller settings and commands.|Ustawienia i polecenia sterownika wymagają uprawnień administratora.|Einstellungen und Befehle erfordern Administratorrechte.
 loading|Loading controller…|Wczytywanie sterownika…|Steuerung wird geladen…
 retry|Retry|Ponów|Erneut versuchen
@@ -134,7 +134,7 @@ cwu_target|Device hot water setpoint|Nastawa CWU urządzenia|Warmwassersollwert 
 tank|Tank temperature|Temperatura zasobnika|Speichertemperatur
 eco|ECO|ECO|ECO
 quiet|Quiet mode|Tryb cichy|Leiser Betrieb
-setup_detail|Controller not available. Check the companion integration and selected status sensor.|Sterownik niedostępny. Sprawdź moduł HA i wybrany czujnik statusu.|Steuerung nicht verfügbar. Prüfen Sie die HA-Integration und den Statussensor.
+setup_detail|Controller not available. Check HeatPump Panel and the selected status sensor.|Sterownik niedostępny. Sprawdź integrację HeatPump Panel i wybrany czujnik statusu.|Steuerung nicht verfügbar. Prüfen Sie die HA-Integration und den Statussensor.
 `.trim().split("\n").map(line=>{const [key,en,pl,de]=line.split("|");return [key,{en,pl,de}];}));
 function hppLocale(value){const lang=String(value??"en").toLowerCase().split(/[-_]/)[0];return ["en","pl","de"].includes(lang)?lang:"en";}
 function hppText(key,lang){return hppControlText[key]?.[lang]??hppControlText[key]?.en??key;}

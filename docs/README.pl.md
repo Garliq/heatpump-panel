@@ -1,13 +1,11 @@
-# HeatPump Panel — instrukcja
+# HeatPump Panel — jedna instalacja HACS
 
 [English](../README.md)
 
-Pięć kart HA: Podgląd, Parametry, Sterowanie, Ustawienia CO i Ustawienia CWU. Wyszukaj HeatPump. Język interfejsu PL/EN/DE według HA lub ręcznego wyboru.
+Pakiet zawiera karty, sterowanie w HA, grafiki i tłumaczenia PL/EN/DE. Wszystko jest instalowane i aktualizowane jako jedna Integracja.
 
-## 0.4.0
+Dodaj https://github.com/Garliq/heatpump-panel w Marketplace/HACS z typem Integracja, zainstaluj 0.5.0 i zrestartuj HA, gdy o to poprosi. Dodaj HeatPump Panel w Urządzeniach i usługach, odśwież przeglądarkę i wyszukaj HeatPump wśród kart. Wybierz czujnik statusu w nowych kartach, a encje urządzenia przypisz ręcznie w ustawieniach. Nie pobieraj osobnego modułu i nie dodawaj zasobu JS.
 
-Zainstaluj 0.4.0 przez HACS/Marketplace jako Dashboard. Dla nowych kart pobierz heatpump-controller.zip z wydania, skopiuj katalog custom_components/heatpump_controller do konfiguracji HA i uruchom HA ponownie. Dodaj integrację HeatPump Controller. Wybierz jej czujnik statusu w edytorach kart. Przypisz encje ręcznie w kartach Ustawienia CO/CWU oraz mapuj dokładne nazwy trybów urządzenia. Zapisz profile i plan każdego dnia przed ich włączeniem. Wyłącz wcześniejsze automatyzacje zapisujące do tych samych nastaw.
+Jeśli masz już wpis Dashboard albo starsze kody sterowania, najpierw przejdź przez migrację. Zachowaj istniejące karty, encje, rozliczenia i historię. Stare sterowanie_pc może zawierać rozliczenia: nie usuwaj go w całości. HACS nie zmienia automatycznie rodzaju starego wpisu — wymagane jest jednorazowe przejście na Integrację. Domenę i dane modułu 0.4.0 zachowano. Testów nie uruchamiano.
 
-HACS aktualizuje tylko karty. Moduł sterownika wymaga osobnej instalacji/aktualizacji. Podgląd i Parametry działają bez niego; zachowaj dotychczasowe encje, tytuły i rows: auto. Polecenia sterownika wymagają administratora HA. Harmonogram, własna krzywa i godzinne dogrzewanie działają na serwerze HA po zamknięciu przeglądarki. Dogrzewanie nie wymaga harmonogramu; po cyklu wracają wcześniejsze nastawy lub aktualny plan. Brak danych nie jest zastępowany przykładem. Bez testów automatycznych i urządzenia.
-
-[Controller setup and entity roles](CONTROLLER.md) · [Release 0.4.0](releases/v0.4.0.md) · [GPL-3.0-only](../LICENSE)
+[Migration](MIGRATION.md) · [Konfiguracja / Einrichtung](CONTROLLER.md) · [0.5.0](releases/v0.5.0.md) · [GPLv3](../LICENSE)

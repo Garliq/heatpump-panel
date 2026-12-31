@@ -1,17 +1,17 @@
-# HeatPump Controller 0.4.0
+# HeatPump Panel execution — 0.5.0
 
-This companion HA integration executes the new cards' saved plans. It is installed from `heatpump-controller.zip`, separately from the dashboard module. It creates one status sensor per manually created config entry. It does not create fictitious device actuators, import another integration, discover ESP devices or choose bindings.
+HeatPump Panel is one HACS/Marketplace **Integration** containing Python execution, dashboard cards and their graphics. HACS installs/updates all files under `custom_components/heatpump_controller`. No separate companion ZIP is required. The existing technical domain is retained for compatibility.
 
 ## Setup
 
-1. Extract the archive so HA has `custom_components/heatpump_controller/manifest.json` under its configuration directory; restart HA.
-2. Add **HeatPump Controller** through Devices & services and give the entry a name.
-3. Select its status sensor manually in each corresponding card editor. No controller ID needs to be typed.
+1. Install **HeatPump Panel 0.5.0** as an Integration through HACS/Marketplace; restart HA when requested.
+2. Add **HeatPump Panel** through Devices & services and give the entry a name. The integration registers a versioned frontend module automatically; refresh the browser to load it.
+3. Select its status sensor manually in each corresponding card editor. No controller ID needs to be typed and no dashboard resource needs to be added.
 4. Use **Heating Settings** for common/CO entity roles and mode mappings; use **Hot Water Settings** for the three device DHW roles. Save assignments. Both cards operate on the same controller storage and preserve each other's fields.
 5. Set exact mappings for the device's requested mode (heat/cool/auto) and actual operating states (heat/cool/idle/DHW/defrost). There are no assumed English or Polish state values. Do not map defrost to cooling.
 6. Create valid own profiles, choose a profile in Controls, and enable its regulation. Configure the full weekly DHW schedule before enabling it. An off interval is still required on days without hot water scheduling.
 
-Binding changes require CO off, the DHW master off, schedule disabled and no boost/restoration in progress. Turn off older schedules/custom-curve writers targeting the same entities first. Existing integrations and their historic entities/counters are not replaced or reset.
+Binding changes require CO off, the DHW master off, schedule disabled and no boost/restoration in progress. Turn off older schedules/custom-curve writers targeting the same entities first. Existing integrations and their historic entities/counters are not replaced or reset. If you have older code, follow [Migration](MIGRATION.md) before enabling the new executor.
 
 ## Entity roles
 
@@ -41,7 +41,7 @@ All role fields start empty. The graphical selectors restrict domains; full IDs 
 | `tank` | Real tank temperature, °C |
 | `eco`, `quiet` | Existing optional device switches, on/off |
 
-No two loaded controllers may share a main actuator. Version 0.4.0 controls **one CO zone per controller**, not an invented second zone. A second controller must use distinct actual zone actuators; common shared registers must not be assigned to independent writers.
+No two loaded controllers may share a main actuator. Version 0.5.0 controls **one CO zone per controller**, not an invented second zone. A second controller must use distinct actual zone actuators; common shared registers must not be assigned to independent writers.
 
 ## Regulation and execution
 
@@ -72,5 +72,5 @@ Boost requires the DHW master enabled and available target/tank entities. It wor
 - Removing/unloading the integration stops its automation and does not issue extra power commands to the physical device. Device-level safety, frost protection and hardware limits remain necessary.
 - Existing external schedules can conflict; this package cannot prove or stop another automation's writes. Disable the previous writer before commissioning.
 - There is no import of the simulation or migration of an older custom integration. No historical costs/energy are recalculated.
-- The dashboard HACS update does not update the companion automatically. Install the matching companion release when instructed.
+- HACS integration updates include the backend and frontend together. A restart reloads the Python component and its versioned frontend URL. Existing 0.4.0 controller IDs, sensor unique IDs and stored plans are retained.
 - Build/syntax checks only; runtime/device/automated tests were not executed for this release, as requested.
